@@ -1,0 +1,25 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+wheelhouse/
+
+# Secrets: never commit keys
+*.svkey
+keys/
+
+# Plaintext audio, recordings and lab captures stay out of the repository
+*.wav
+recordings/
+captures/
+lab_output/
+reports/
+dist/
+.tools/
+paper/*.log
+paper/*.aux
+paper/*.xdv
+paper/*.out

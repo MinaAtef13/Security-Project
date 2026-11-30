@@ -1,0 +1,289 @@
+series,rank,count,fraction
+classical digraphs (speech_like seed 1),1,1328006,0.345835
+classical digraphs (speech_like seed 1),2,371226,0.096673
+classical digraphs (speech_like seed 1),3,220630,0.057456
+classical digraphs (speech_like seed 1),4,220017,0.057296
+classical digraphs (speech_like seed 1),5,184070,0.047935
+classical digraphs (speech_like seed 1),6,183388,0.047757
+classical digraphs (speech_like seed 1),7,159784,0.04161
+classical digraphs (speech_like seed 1),8,155383,0.040464
+classical digraphs (speech_like seed 1),9,151758,0.03952
+classical digraphs (speech_like seed 1),10,151319,0.039406
+classical digraphs (speech_like seed 1),11,148277,0.038614
+classical digraphs (speech_like seed 1),12,145343,0.03785
+classical digraphs (speech_like seed 1),13,113251,0.029492
+classical digraphs (speech_like seed 1),14,108924,0.028366
+classical digraphs (speech_like seed 1),15,105052,0.027357
+classical digraphs (speech_like seed 1),16,93572,0.024368
+classical digraphs (chirp 300-3400 Hz),1,353663,0.0921
+classical digraphs (chirp 300-3400 Hz),2,352712,0.091852
+classical digraphs (chirp 300-3400 Hz),3,343361,0.089417
+classical digraphs (chirp 300-3400 Hz),4,342383,0.089162
+classical digraphs (chirp 300-3400 Hz),5,304220,0.079224
+classical digraphs (chirp 300-3400 Hz),6,303626,0.079069
+classical digraphs (chirp 300-3400 Hz),7,208450,0.054284
+classical digraphs (chirp 300-3400 Hz),8,204383,0.053225
+classical digraphs (chirp 300-3400 Hz),9,201837,0.052562
+classical digraphs (chirp 300-3400 Hz),10,200179,0.05213
+classical digraphs (chirp 300-3400 Hz),11,184912,0.048154
+classical digraphs (chirp 300-3400 Hz),12,184142,0.047954
+classical digraphs (chirp 300-3400 Hz),13,178765,0.046553
+classical digraphs (chirp 300-3400 Hz),14,177946,0.04634
+classical digraphs (chirp 300-3400 Hz),15,149883,0.039032
+classical digraphs (chirp 300-3400 Hz),16,149538,0.038942
+AES-GCM ciphertext bytes (speech_like seed 1),1,5187,0.004052
+AES-GCM ciphertext bytes (speech_like seed 1),2,5185,0.004051
+AES-GCM ciphertext bytes (speech_like seed 1),3,5183,0.004049
+AES-GCM ciphertext bytes (speech_like seed 1),4,5183,0.004049
+AES-GCM ciphertext bytes (speech_like seed 1),5,5175,0.004043
+AES-GCM ciphertext bytes (speech_like seed 1),6,5170,0.004039
+AES-GCM ciphertext bytes (speech_like seed 1),7,5165,0.004035
+AES-GCM ciphertext bytes (speech_like seed 1),8,5148,0.004022
+AES-GCM ciphertext bytes (speech_like seed 1),9,5148,0.004022
+AES-GCM ciphertext bytes (speech_like seed 1),10,5142,0.004017
+AES-GCM ciphertext bytes (speech_like seed 1),11,5133,0.00401
+AES-GCM ciphertext bytes (speech_like seed 1),12,5132,0.004009
+AES-GCM ciphertext bytes (speech_like seed 1),13,5128,0.004006
+AES-GCM ciphertext bytes (speech_like seed 1),14,5126,0.004005
+AES-GCM ciphertext bytes (speech_like seed 1),15,5111,0.003993
+AES-GCM ciphertext bytes (speech_like seed 1),16,5107,0.00399
+AES-GCM ciphertext bytes (speech_like seed 1),17,5106,0.003989
+AES-GCM ciphertext bytes (speech_like seed 1),18,5106,0.003989
+AES-GCM ciphertext bytes (speech_like seed 1),19,5106,0.003989
+AES-GCM ciphertext bytes (speech_like seed 1),20,5105,0.003988
+AES-GCM ciphertext bytes (speech_like seed 1),21,5098,0.003983
+AES-GCM ciphertext bytes (speech_like seed 1),22,5098,0.003983
+AES-GCM ciphertext bytes (speech_like seed 1),23,5097,0.003982
+AES-GCM ciphertext bytes (speech_like seed 1),24,5096,0.003981
+AES-GCM ciphertext bytes (speech_like seed 1),25,5096,0.003981
+AES-GCM ciphertext bytes (speech_like seed 1),26,5095,0.00398
+AES-GCM ciphertext bytes (speech_like seed 1),27,5095,0.00398
+AES-GCM ciphertext bytes (speech_like seed 1),28,5095,0.00398
+AES-GCM ciphertext bytes (speech_like seed 1),29,5089,0.003976
+AES-GCM ciphertext bytes (speech_like seed 1),30,5089,0.003976
+AES-GCM ciphertext bytes (speech_like seed 1),31,5089,0.003976
+AES-GCM ciphertext bytes (speech_like seed 1),32,5083,0.003971
+AES-GCM ciphertext bytes (speech_like seed 1),33,5078,0.003967
+AES-GCM ciphertext bytes (speech_like seed 1),34,5075,0.003965
+AES-GCM ciphertext bytes (speech_like seed 1),35,5075,0.003965
+AES-GCM ciphertext bytes (speech_like seed 1),36,5074,0.003964
+AES-GCM ciphertext bytes (speech_like seed 1),37,5072,0.003962
+AES-GCM ciphertext bytes (speech_like seed 1),38,5071,0.003962
+AES-GCM ciphertext bytes (speech_like seed 1),39,5069,0.00396
+AES-GCM ciphertext bytes (speech_like seed 1),40,5067,0.003959
+AES-GCM ciphertext bytes (speech_like seed 1),41,5067,0.003959
+AES-GCM ciphertext bytes (speech_like seed 1),42,5066,0.003958
+AES-GCM ciphertext bytes (speech_like seed 1),43,5065,0.003957
+AES-GCM ciphertext bytes (speech_like seed 1),44,5064,0.003956
+AES-GCM ciphertext bytes (speech_like seed 1),45,5064,0.003956
+AES-GCM ciphertext bytes (speech_like seed 1),46,5062,0.003955
+AES-GCM ciphertext bytes (speech_like seed 1),47,5062,0.003955
+AES-GCM ciphertext bytes (speech_like seed 1),48,5061,0.003954
+AES-GCM ciphertext bytes (speech_like seed 1),49,5060,0.003953
+AES-GCM ciphertext bytes (speech_like seed 1),50,5060,0.003953
+AES-GCM ciphertext bytes (speech_like seed 1),51,5060,0.003953
+AES-GCM ciphertext bytes (speech_like seed 1),52,5059,0.003952
+AES-GCM ciphertext bytes (speech_like seed 1),53,5058,0.003952
+AES-GCM ciphertext bytes (speech_like seed 1),54,5058,0.003952
+AES-GCM ciphertext bytes (speech_like seed 1),55,5056,0.00395
+AES-GCM ciphertext bytes (speech_like seed 1),56,5055,0.003949
+AES-GCM ciphertext bytes (speech_like seed 1),57,5054,0.003948
+AES-GCM ciphertext bytes (speech_like seed 1),58,5053,0.003948
+AES-GCM ciphertext bytes (speech_like seed 1),59,5053,0.003948
+AES-GCM ciphertext bytes (speech_like seed 1),60,5053,0.003948
+AES-GCM ciphertext bytes (speech_like seed 1),61,5052,0.003947
+AES-GCM ciphertext bytes (speech_like seed 1),62,5051,0.003946
+AES-GCM ciphertext bytes (speech_like seed 1),63,5050,0.003945
+AES-GCM ciphertext bytes (speech_like seed 1),64,5050,0.003945
+AES-GCM ciphertext bytes (speech_like seed 1),65,5047,0.003943
+AES-GCM ciphertext bytes (speech_like seed 1),66,5046,0.003942
+AES-GCM ciphertext bytes (speech_like seed 1),67,5046,0.003942
+AES-GCM ciphertext bytes (speech_like seed 1),68,5046,0.003942
+AES-GCM ciphertext bytes (speech_like seed 1),69,5045,0.003941
+AES-GCM ciphertext bytes (speech_like seed 1),70,5044,0.003941
+AES-GCM ciphertext bytes (speech_like seed 1),71,5044,0.003941
+AES-GCM ciphertext bytes (speech_like seed 1),72,5043,0.00394
+AES-GCM ciphertext bytes (speech_like seed 1),73,5041,0.003938
+AES-GCM ciphertext bytes (speech_like seed 1),74,5041,0.003938
+AES-GCM ciphertext bytes (speech_like seed 1),75,5041,0.003938
+AES-GCM ciphertext bytes (speech_like seed 1),76,5040,0.003938
+AES-GCM ciphertext bytes (speech_like seed 1),77,5040,0.003938
+AES-GCM ciphertext bytes (speech_like seed 1),78,5039,0.003937
+AES-GCM ciphertext bytes (speech_like seed 1),79,5037,0.003935
+AES-GCM ciphertext bytes (speech_like seed 1),80,5036,0.003934
+AES-GCM ciphertext bytes (speech_like seed 1),81,5035,0.003934
+AES-GCM ciphertext bytes (speech_like seed 1),82,5034,0.003933
+AES-GCM ciphertext bytes (speech_like seed 1),83,5033,0.003932
+AES-GCM ciphertext bytes (speech_like seed 1),84,5033,0.003932
+AES-GCM ciphertext bytes (speech_like seed 1),85,5033,0.003932
+AES-GCM ciphertext bytes (speech_like seed 1),86,5032,0.003931
+AES-GCM ciphertext bytes (speech_like seed 1),87,5030,0.00393
+AES-GCM ciphertext bytes (speech_like seed 1),88,5029,0.003929
+AES-GCM ciphertext bytes (speech_like seed 1),89,5028,0.003928
+AES-GCM ciphertext bytes (speech_like seed 1),90,5027,0.003927
+AES-GCM ciphertext bytes (speech_like seed 1),91,5026,0.003927
+AES-GCM ciphertext bytes (speech_like seed 1),92,5023,0.003924
+AES-GCM ciphertext bytes (speech_like seed 1),93,5022,0.003923
+AES-GCM ciphertext bytes (speech_like seed 1),94,5022,0.003923
+AES-GCM ciphertext bytes (speech_like seed 1),95,5022,0.003923
+AES-GCM ciphertext bytes (speech_like seed 1),96,5021,0.003923
+AES-GCM ciphertext bytes (speech_like seed 1),97,5020,0.003922
+AES-GCM ciphertext bytes (speech_like seed 1),98,5019,0.003921
+AES-GCM ciphertext bytes (speech_like seed 1),99,5019,0.003921
+AES-GCM ciphertext bytes (speech_like seed 1),100,5018,0.00392
+AES-GCM ciphertext bytes (speech_like seed 1),101,5017,0.00392
+AES-GCM ciphertext bytes (speech_like seed 1),102,5017,0.00392
+AES-GCM ciphertext bytes (speech_like seed 1),103,5015,0.003918
+AES-GCM ciphertext bytes (speech_like seed 1),104,5015,0.003918
+AES-GCM ciphertext bytes (speech_like seed 1),105,5014,0.003917
+AES-GCM ciphertext bytes (speech_like seed 1),106,5014,0.003917
+AES-GCM ciphertext bytes (speech_like seed 1),107,5014,0.003917
+AES-GCM ciphertext bytes (speech_like seed 1),108,5013,0.003916
+AES-GCM ciphertext bytes (speech_like seed 1),109,5012,0.003916
+AES-GCM ciphertext bytes (speech_like seed 1),110,5011,0.003915
+AES-GCM ciphertext bytes (speech_like seed 1),111,5011,0.003915
+AES-GCM ciphertext bytes (speech_like seed 1),112,5009,0.003913
+AES-GCM ciphertext bytes (speech_like seed 1),113,5007,0.003912
+AES-GCM ciphertext bytes (speech_like seed 1),114,5006,0.003911
+AES-GCM ciphertext bytes (speech_like seed 1),115,5005,0.00391
+AES-GCM ciphertext bytes (speech_like seed 1),116,5004,0.003909
+AES-GCM ciphertext bytes (speech_like seed 1),117,5004,0.003909
+AES-GCM ciphertext bytes (speech_like seed 1),118,5003,0.003909
+AES-GCM ciphertext bytes (speech_like seed 1),119,5003,0.003909
+AES-GCM ciphertext bytes (speech_like seed 1),120,5003,0.003909
+AES-GCM ciphertext bytes (speech_like seed 1),121,5003,0.003909
+AES-GCM ciphertext bytes (speech_like seed 1),122,5003,0.003909
+AES-GCM ciphertext bytes (speech_like seed 1),123,5002,0.003908
+AES-GCM ciphertext bytes (speech_like seed 1),124,5002,0.003908
+AES-GCM ciphertext bytes (speech_like seed 1),125,5002,0.003908
+AES-GCM ciphertext bytes (speech_like seed 1),126,5002,0.003908
+AES-GCM ciphertext bytes (speech_like seed 1),127,5002,0.003908
+AES-GCM ciphertext bytes (speech_like seed 1),128,4998,0.003905
+AES-GCM ciphertext bytes (speech_like seed 1),129,4997,0.003904
+AES-GCM ciphertext bytes (speech_like seed 1),130,4997,0.003904
+AES-GCM ciphertext bytes (speech_like seed 1),131,4997,0.003904
+AES-GCM ciphertext bytes (speech_like seed 1),132,4996,0.003903
+AES-GCM ciphertext bytes (speech_like seed 1),133,4996,0.003903
+AES-GCM ciphertext bytes (speech_like seed 1),134,4996,0.003903
+AES-GCM ciphertext bytes (speech_like seed 1),135,4996,0.003903
+AES-GCM ciphertext bytes (speech_like seed 1),136,4996,0.003903
+AES-GCM ciphertext bytes (speech_like seed 1),137,4993,0.003901
+AES-GCM ciphertext bytes (speech_like seed 1),138,4992,0.0039
+AES-GCM ciphertext bytes (speech_like seed 1),139,4990,0.003898
+AES-GCM ciphertext bytes (speech_like seed 1),140,4990,0.003898
+AES-GCM ciphertext bytes (speech_like seed 1),141,4990,0.003898
+AES-GCM ciphertext bytes (speech_like seed 1),142,4988,0.003897
+AES-GCM ciphertext bytes (speech_like seed 1),143,4988,0.003897
+AES-GCM ciphertext bytes (speech_like seed 1),144,4988,0.003897
+AES-GCM ciphertext bytes (speech_like seed 1),145,4987,0.003896
+AES-GCM ciphertext bytes (speech_like seed 1),146,4986,0.003895
+AES-GCM ciphertext bytes (speech_like seed 1),147,4986,0.003895
+AES-GCM ciphertext bytes (speech_like seed 1),148,4984,0.003894
+AES-GCM ciphertext bytes (speech_like seed 1),149,4984,0.003894
+AES-GCM ciphertext bytes (speech_like seed 1),150,4984,0.003894
+AES-GCM ciphertext bytes (speech_like seed 1),151,4983,0.003893
+AES-GCM ciphertext bytes (speech_like seed 1),152,4982,0.003892
+AES-GCM ciphertext bytes (speech_like seed 1),153,4981,0.003891
+AES-GCM ciphertext bytes (speech_like seed 1),154,4981,0.003891
+AES-GCM ciphertext bytes (speech_like seed 1),155,4980,0.003891
+AES-GCM ciphertext bytes (speech_like seed 1),156,4980,0.003891
+AES-GCM ciphertext bytes (speech_like seed 1),157,4979,0.00389
+AES-GCM ciphertext bytes (speech_like seed 1),158,4978,0.003889
+AES-GCM ciphertext bytes (speech_like seed 1),159,4977,0.003888
+AES-GCM ciphertext bytes (speech_like seed 1),160,4976,0.003887
+AES-GCM ciphertext bytes (speech_like seed 1),161,4976,0.003887
+AES-GCM ciphertext bytes (speech_like seed 1),162,4974,0.003886
+AES-GCM ciphertext bytes (speech_like seed 1),163,4973,0.003885
+AES-GCM ciphertext bytes (speech_like seed 1),164,4973,0.003885
+AES-GCM ciphertext bytes (speech_like seed 1),165,4972,0.003884
+AES-GCM ciphertext bytes (speech_like seed 1),166,4971,0.003884
+AES-GCM ciphertext bytes (speech_like seed 1),167,4968,0.003881
+AES-GCM ciphertext bytes (speech_like seed 1),168,4968,0.003881
+AES-GCM ciphertext bytes (speech_like seed 1),169,4968,0.003881
+AES-GCM ciphertext bytes (speech_like seed 1),170,4967,0.00388
+AES-GCM ciphertext bytes (speech_like seed 1),171,4967,0.00388
+AES-GCM ciphertext bytes (speech_like seed 1),172,4967,0.00388
+AES-GCM ciphertext bytes (speech_like seed 1),173,4966,0.00388
+AES-GCM ciphertext bytes (speech_like seed 1),174,4965,0.003879
+AES-GCM ciphertext bytes (speech_like seed 1),175,4964,0.003878
+AES-GCM ciphertext bytes (speech_like seed 1),176,4964,0.003878
+AES-GCM ciphertext bytes (speech_like seed 1),177,4963,0.003877
+AES-GCM ciphertext bytes (speech_like seed 1),178,4963,0.003877
+AES-GCM ciphertext bytes (speech_like seed 1),179,4961,0.003876
+AES-GCM ciphertext bytes (speech_like seed 1),180,4961,0.003876
+AES-GCM ciphertext bytes (speech_like seed 1),181,4961,0.003876
+AES-GCM ciphertext bytes (speech_like seed 1),182,4958,0.003873
+AES-GCM ciphertext bytes (speech_like seed 1),183,4957,0.003873
+AES-GCM ciphertext bytes (speech_like seed 1),184,4957,0.003873
+AES-GCM ciphertext bytes (speech_like seed 1),185,4956,0.003872
+AES-GCM ciphertext bytes (speech_like seed 1),186,4956,0.003872
+AES-GCM ciphertext bytes (speech_like seed 1),187,4955,0.003871
+AES-GCM ciphertext bytes (speech_like seed 1),188,4955,0.003871
+AES-GCM ciphertext bytes (speech_like seed 1),189,4955,0.003871
+AES-GCM ciphertext bytes (speech_like seed 1),190,4955,0.003871
+AES-GCM ciphertext bytes (speech_like seed 1),191,4954,0.00387
+AES-GCM ciphertext bytes (speech_like seed 1),192,4953,0.00387
+AES-GCM ciphertext bytes (speech_like seed 1),193,4953,0.00387
+AES-GCM ciphertext bytes (speech_like seed 1),194,4952,0.003869
+AES-GCM ciphertext bytes (speech_like seed 1),195,4949,0.003866
+AES-GCM ciphertext bytes (speech_like seed 1),196,4949,0.003866
+AES-GCM ciphertext bytes (speech_like seed 1),197,4949,0.003866
+AES-GCM ciphertext bytes (speech_like seed 1),198,4947,0.003865
+AES-GCM ciphertext bytes (speech_like seed 1),199,4947,0.003865
+AES-GCM ciphertext bytes (speech_like seed 1),200,4946,0.003864
+AES-GCM ciphertext bytes (speech_like seed 1),201,4946,0.003864
+AES-GCM ciphertext bytes (speech_like seed 1),202,4946,0.003864
+AES-GCM ciphertext bytes (speech_like seed 1),203,4946,0.003864
+AES-GCM ciphertext bytes (speech_like seed 1),204,4945,0.003863
+AES-GCM ciphertext bytes (speech_like seed 1),205,4944,0.003863
+AES-GCM ciphertext bytes (speech_like seed 1),206,4944,0.003863
+AES-GCM ciphertext bytes (speech_like seed 1),207,4944,0.003863
+AES-GCM ciphertext bytes (speech_like seed 1),208,4943,0.003862
+AES-GCM ciphertext bytes (speech_like seed 1),209,4940,0.003859
+AES-GCM ciphertext bytes (speech_like seed 1),210,4939,0.003859
+AES-GCM ciphertext bytes (speech_like seed 1),211,4935,0.003855
+AES-GCM ciphertext bytes (speech_like seed 1),212,4935,0.003855
+AES-GCM ciphertext bytes (speech_like seed 1),213,4935,0.003855
+AES-GCM ciphertext bytes (speech_like seed 1),214,4934,0.003855
+AES-GCM ciphertext bytes (speech_like seed 1),215,4934,0.003855
+AES-GCM ciphertext bytes (speech_like seed 1),216,4933,0.003854
+AES-GCM ciphertext bytes (speech_like seed 1),217,4933,0.003854
+AES-GCM ciphertext bytes (speech_like seed 1),218,4931,0.003852
+AES-GCM ciphertext bytes (speech_like seed 1),219,4927,0.003849
+AES-GCM ciphertext bytes (speech_like seed 1),220,4923,0.003846
+AES-GCM ciphertext bytes (speech_like seed 1),221,4923,0.003846
+AES-GCM ciphertext bytes (speech_like seed 1),222,4921,0.003845
+AES-GCM ciphertext bytes (speech_like seed 1),223,4918,0.003842
+AES-GCM ciphertext bytes (speech_like seed 1),224,4918,0.003842
+AES-GCM ciphertext bytes (speech_like seed 1),225,4917,0.003841
+AES-GCM ciphertext bytes (speech_like seed 1),226,4917,0.003841
+AES-GCM ciphertext bytes (speech_like seed 1),227,4917,0.003841
+AES-GCM ciphertext bytes (speech_like seed 1),228,4915,0.00384
+AES-GCM ciphertext bytes (speech_like seed 1),229,4915,0.00384
+AES-GCM ciphertext bytes (speech_like seed 1),230,4915,0.00384
+AES-GCM ciphertext bytes (speech_like seed 1),231,4914,0.003839
+AES-GCM ciphertext bytes (speech_like seed 1),232,4913,0.003838
+AES-GCM ciphertext bytes (speech_like seed 1),233,4902,0.00383
+AES-GCM ciphertext bytes (speech_like seed 1),234,4902,0.00383
+AES-GCM ciphertext bytes (speech_like seed 1),235,4900,0.003828
+AES-GCM ciphertext bytes (speech_like seed 1),236,4898,0.003827
+AES-GCM ciphertext bytes (speech_like seed 1),237,4895,0.003824
+AES-GCM ciphertext bytes (speech_like seed 1),238,4895,0.003824
+AES-GCM ciphertext bytes (speech_like seed 1),239,4891,0.003821
+AES-GCM ciphertext bytes (speech_like seed 1),240,4889,0.00382
+AES-GCM ciphertext bytes (speech_like seed 1),241,4884,0.003816
+AES-GCM ciphertext bytes (speech_like seed 1),242,4882,0.003814
+AES-GCM ciphertext bytes (speech_like seed 1),243,4880,0.003812
+AES-GCM ciphertext bytes (speech_like seed 1),244,4879,0.003812
+AES-GCM ciphertext bytes (speech_like seed 1),245,4878,0.003811
+AES-GCM ciphertext bytes (speech_like seed 1),246,4875,0.003809
+AES-GCM ciphertext bytes (speech_like seed 1),247,4875,0.003809
+AES-GCM ciphertext bytes (speech_like seed 1),248,4875,0.003809
+AES-GCM ciphertext bytes (speech_like seed 1),249,4868,0.003803
+AES-GCM ciphertext bytes (speech_like seed 1),250,4862,0.003798
+AES-GCM ciphertext bytes (speech_like seed 1),251,4860,0.003797
+AES-GCM ciphertext bytes (speech_like seed 1),252,4858,0.003795
+AES-GCM ciphertext bytes (speech_like seed 1),253,4858,0.003795
+AES-GCM ciphertext bytes (speech_like seed 1),254,4845,0.003785
+AES-GCM ciphertext bytes (speech_like seed 1),255,4788,0.003741
+AES-GCM ciphertext bytes (speech_like seed 1),256,4735,0.003699

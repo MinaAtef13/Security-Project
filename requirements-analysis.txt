@@ -1,0 +1,16 @@
+# Phase 8 analysis/charts only (the analysis laptop). NOT needed on the lab laptops and not in the release wheelhouse.
+-r requirements-dev.txt
+matplotlib==3.11.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6
+# Phase 9 slide deck (python-pptx); the paper is compiled with Tectonic 0.17.0 (.tools\tectonic, not a pip package)
+python-pptx==1.0.2
+lxml==6.2.1
+XlsxWriter==3.3.5
+typing_extensions==4.16.0

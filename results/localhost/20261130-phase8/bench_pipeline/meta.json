@@ -1,0 +1,37 @@
+{
+ "environment": {
+  "timestamp": "2026-11-30T02:01:34+02:00",
+  "securevoice": "0.3.0+82d36a4531d3",
+  "build_id": "82d36a4531d3",
+  "python": "3.12.10",
+  "os": "Windows 11 10.0.26300",
+  "machine": "AMD64",
+  "cpu": "AMD Ryzen 9 7940HS w/ Radeon 780M Graphics",
+  "logical_cores": 16,
+  "ram_gb": 15.2,
+  "power": {
+   "ac_power": true,
+   "battery_pct": 100,
+   "power_scheme": "Performance"
+  },
+  "packages": {
+   "cryptography": "50.0.2",
+   "numpy": "2.5.5",
+   "sounddevice": "0.5.6",
+   "PySide6-Essentials": "6.12.0",
+   "pytest": "9.2.0",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "settings": {
+  "experiment": "bench_pipeline",
+  "frames_per_run": 3000,
+  "runs": 5,
+  "warmup": 100,
+  "tcp_runs": 5,
+  "audio": "synthetic speech_like, 16 kHz mono int16, 20 ms frames",
+  "timer": "time.perf_counter_ns",
+  "gc": "disabled during timed loops",
+  "keys": "throwaway in-memory bundle"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "environment": {
+  "timestamp": "2026-11-30T02:09:50+02:00",
+  "securevoice": "0.3.0+82d36a4531d3",
+  "build_id": "82d36a4531d3",
+  "python": "3.12.10",
+  "os": "Windows 11 10.0.26300",
+  "machine": "AMD64",
+  "cpu": "AMD Ryzen 9 7940HS w/ Radeon 780M Graphics",
+  "logical_cores": 16,
+  "ram_gb": 15.2,
+  "power": {
+   "ac_power": true,
+   "battery_pct": 100,
+   "power_scheme": "Performance"
+  },
+  "packages": {
+   "cryptography": "50.0.2",
+   "numpy": "2.5.5",
+   "sounddevice": "0.5.6",
+   "PySide6-Essentials": "6.12.0",
+   "pytest": "9.2.0",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "settings": {
+  "experiment": "rehearsal_3proc",
+  "seconds": 60.0,
+  "scenarios": [
+   "AC-0",
+   "AC-1",
+   "AC-3",
+   "AC-4",
+   "AC-5",
+   "AC-10"
+  ],
+  "topology": "Destination (net_demo listen) <- Lab relay CLI (keyless) <- Source (net_demo connect), 127.0.0.1",
+  "audio": "S2D synthetic speech-like WAV, D2S chirp WAV, real-time paced, drop_oldest send policy",
+  "attack_args": {
+   "AC-1": [
+    "--frame",
+    "500",
+    "--count",
+    "3"
+   ],
+   "AC-2": [
+    "--frame",
+    "500",
+    "--count",
+    "3"
+   ],
+   "AC-3": [
+    "--frame",
+    "500",
+    "--count",
+    "3"
+   ],
+   "AC-4": [
+    "--frame",
+    "500",
+    "--count",
+    "3"
+   ],
+   "AC-5": [
+    "--frame",
+    "500",
+    "--count",
+    "1",
+    "--delay-ms",
+    "300"
+   ],
+   "AC-10": [
+    "--frame",
+    "500",
+    "--count",
+    "1"
+   ]
+  }
+ }
+}

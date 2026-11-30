@@ -1,0 +1,47 @@
+{
+ "scenario": "AC-0",
+ "seconds_requested": 60.0,
+ "wall_s": 61.19,
+ "exit_codes": {
+  "source": 0,
+  "destination": 0,
+  "relay": 0
+ },
+ "builds": {
+  "source": "0.3.0+82d36a4531d3",
+  "destination": "0.3.0+82d36a4531d3",
+  "relay": "0.3.0+82d36a4531d3"
+ },
+ "s2d_byte_exact": true,
+ "d2s_byte_exact": true,
+ "s2d_received_s": 60.0,
+ "d2s_received_s": 60.0,
+ "s2d_missing_chunks": 0,
+ "d2s_missing_chunks": 0,
+ "destination": {
+  "auth_failures": 0,
+  "seq_gaps": 0,
+  "seq_rejects": 0,
+  "send_dropped": 0,
+  "decode_errors": 0
+ },
+ "source": {
+  "auth_failures": 0,
+  "seq_gaps": 0,
+  "seq_rejects": 0,
+  "send_dropped": 0,
+  "decode_errors": 0
+ },
+ "streams_complete": {
+  "source": true,
+  "destination": true
+ },
+ "relay_sessions": 1,
+ "relay_rejected_clients": 0,
+ "relay_wire_size": 2612,
+ "relay_entropy_bits_per_byte": 7.999989173415985,
+ "relay_events": [
+  "source 127.0.0.1:49157 <-> destination 127.0.0.1:49155 linked (session #1)",
+  "session #1 ended: source='peer closed the connection' destination='closed locally'"
+ ]
+}

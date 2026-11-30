@@ -1,0 +1,442 @@
+﻿=== bench_pipeline ===
+.venv\Scripts\python.exe : VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+At line:1 char:355
++ ... host\smoke; .venv\Scripts\python.exe tools\experiments\run_all_localh ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (VoiceLink using... (test harness):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+VoiceLink using INSECURE codec 'insecure-plaintext' (test harness)
+bench_pipeline -> C:\Users\ASUS\Projects\SecureVoice\results\localhost\20261130-phase8\bench_pipeline
+full pipeline round trip per frame: mean 610.2 us, p95 738.0 us (n=15000)
+TCP localhost plaintext: 12960.6 fps, 12877.1 fps, 12991.3 fps, 12298.9 fps, 20635.4 fps; byte-exact True
+TCP localhost aes_only : 10868.6 fps, 11037.2 fps, 11104.8 fps, 11593.6 fps, 18404.4 fps; byte-exact True
+TCP localhost full     : 1265.4 fps, 1277.4 fps, 1244.9 fps, 1398.9 fps, 1432.2 fps; byte-exact True
+=== bench_pipeline done rc=0 in 26 s ===
+=== detection_rates ===
+AC-0   seed  1: injected 0 detected 0 safe True
+AC-0   seed  2: injected 0 detected 0 safe True
+AC-0   seed  3: injected 0 detected 0 safe True
+AC-0   seed  4: injected 0 detected 0 safe True
+AC-0   seed  5: injected 0 detected 0 safe True
+AC-0   seed  6: injected 0 detected 0 safe True
+AC-0   seed  7: injected 0 detected 0 safe True
+AC-0   seed  8: injected 0 detected 0 safe True
+AC-0   seed  9: injected 0 detected 0 safe True
+AC-0   seed 10: injected 0 detected 0 safe True
+AC-0   seed 11: injected 0 detected 0 safe True
+AC-0   seed 12: injected 0 detected 0 safe True
+AC-0   seed 13: injected 0 detected 0 safe True
+AC-0   seed 14: injected 0 detected 0 safe True
+AC-0   seed 15: injected 0 detected 0 safe True
+AC-0   seed 16: injected 0 detected 0 safe True
+AC-0   seed 17: injected 0 detected 0 safe True
+AC-0   seed 18: injected 0 detected 0 safe True
+AC-0   seed 19: injected 0 detected 0 safe True
+AC-0   seed 20: injected 0 detected 0 safe True
+AC-1   seed  1: injected 3 detected 3 safe True
+AC-1   seed  2: injected 3 detected 3 safe True
+AC-1   seed  3: injected 3 detected 3 safe True
+AC-1   seed  4: injected 3 detected 3 safe True
+AC-1   seed  5: injected 3 detected 3 safe True
+AC-1   seed  6: injected 3 detected 3 safe True
+AC-1   seed  7: injected 3 detected 3 safe True
+AC-1   seed  8: injected 3 detected 3 safe True
+AC-1   seed  9: injected 3 detected 3 safe True
+AC-1   seed 10: injected 3 detected 3 safe True
+AC-1   seed 11: injected 3 detected 3 safe True
+AC-1   seed 12: injected 3 detected 3 safe True
+AC-1   seed 13: injected 3 detected 3 safe True
+AC-1   seed 14: injected 3 detected 3 safe True
+AC-1   seed 15: injected 3 detected 3 safe True
+AC-1   seed 16: injected 3 detected 3 safe True
+AC-1   seed 17: injected 3 detected 3 safe True
+AC-1   seed 18: injected 3 detected 3 safe True
+AC-1   seed 19: injected 3 detected 3 safe True
+AC-1   seed 20: injected 3 detected 3 safe True
+AC-2   seed  1: injected 3 detected 3 safe True
+AC-2   seed  2: injected 3 detected 3 safe True
+AC-2   seed  3: injected 3 detected 3 safe True
+AC-2   seed  4: injected 3 detected 3 safe True
+AC-2   seed  5: injected 3 detected 3 safe True
+AC-2   seed  6: injected 3 detected 3 safe True
+AC-2   seed  7: injected 3 detected 3 safe True
+AC-2   seed  8: injected 3 detected 3 safe True
+AC-2   seed  9: injected 3 detected 3 safe True
+AC-2   seed 10: injected 3 detected 3 safe True
+AC-2   seed 11: injected 3 detected 3 safe True
+AC-2   seed 12: injected 3 detected 3 safe True
+AC-2   seed 13: injected 3 detected 3 safe True
+AC-2   seed 14: injected 3 detected 3 safe True
+AC-2   seed 15: injected 3 detected 3 safe True
+AC-2   seed 16: injected 3 detected 3 safe True
+AC-2   seed 17: injected 3 detected 3 safe True
+AC-2   seed 18: injected 3 detected 3 safe True
+AC-2   seed 19: injected 3 detected 3 safe True
+AC-2   seed 20: injected 3 detected 3 safe True
+AC-3   seed  1: injected 3 detected 3 safe True
+AC-3   seed  2: injected 3 detected 3 safe True
+AC-3   seed  3: injected 3 detected 3 safe True
+AC-3   seed  4: injected 3 detected 3 safe True
+AC-3   seed  5: injected 3 detected 3 safe True
+AC-3   seed  6: injected 3 detected 3 safe True
+AC-3   seed  7: injected 3 detected 3 safe True
+AC-3   seed  8: injected 3 detected 3 safe True
+AC-3   seed  9: injected 3 detected 3 safe True
+AC-3   seed 10: injected 3 detected 3 safe True
+AC-3   seed 11: injected 3 detected 3 safe True
+AC-3   seed 12: injected 3 detected 3 safe True
+AC-3   seed 13: injected 3 detected 3 safe True
+AC-3   seed 14: injected 3 detected 3 safe True
+AC-3   seed 15: injected 3 detected 3 safe True
+AC-3   seed 16: injected 3 detected 3 safe True
+AC-3   seed 17: injected 3 detected 3 safe True
+AC-3   seed 18: injected 3 detected 3 safe True
+AC-3   seed 19: injected 3 detected 3 safe True
+AC-3   seed 20: injected 3 detected 3 safe True
+AC-4   seed  1: injected 3 detected 3 safe True
+AC-4   seed  2: injected 3 detected 3 safe True
+AC-4   seed  3: injected 3 detected 3 safe True
+AC-4   seed  4: injected 3 detected 3 safe True
+AC-4   seed  5: injected 3 detected 3 safe True
+AC-4   seed  6: injected 3 detected 3 safe True
+AC-4   seed  7: injected 3 detected 3 safe True
+AC-4   seed  8: injected 3 detected 3 safe True
+AC-4   seed  9: injected 3 detected 3 safe True
+AC-4   seed 10: injected 3 detected 3 safe True
+AC-4   seed 11: injected 3 detected 3 safe True
+AC-4   seed 12: injected 3 detected 3 safe True
+AC-4   seed 13: injected 3 detected 3 safe True
+AC-4   seed 14: injected 3 detected 3 safe True
+AC-4   seed 15: injected 3 detected 3 safe True
+AC-4   seed 16: injected 3 detected 3 safe True
+AC-4   seed 17: injected 3 detected 3 safe True
+AC-4   seed 18: injected 3 detected 3 safe True
+AC-4   seed 19: injected 3 detected 3 safe True
+AC-4   seed 20: injected 3 detected 3 safe True
+AC-5   seed  1: injected 0 detected 0 safe True
+AC-5   seed  2: injected 0 detected 0 safe True
+AC-5   seed  3: injected 0 detected 0 safe True
+AC-5   seed  4: injected 0 detected 0 safe True
+AC-5   seed  5: injected 0 detected 0 safe True
+AC-5   seed  6: injected 0 detected 0 safe True
+AC-5   seed  7: injected 0 detected 0 safe True
+AC-5   seed  8: injected 0 detected 0 safe True
+AC-5   seed  9: injected 0 detected 0 safe True
+AC-5   seed 10: injected 0 detected 0 safe True
+AC-5   seed 11: injected 0 detected 0 safe True
+AC-5   seed 12: injected 0 detected 0 safe True
+AC-5   seed 13: injected 0 detected 0 safe True
+AC-5   seed 14: injected 0 detected 0 safe True
+AC-5   seed 15: injected 0 detected 0 safe True
+AC-5   seed 16: injected 0 detected 0 safe True
+AC-5   seed 17: injected 0 detected 0 safe True
+AC-5   seed 18: injected 0 detected 0 safe True
+AC-5   seed 19: injected 0 detected 0 safe True
+AC-5   seed 20: injected 0 detected 0 safe True
+AC-6   seed  1: injected 6 detected 6 safe True
+AC-6   seed  2: injected 6 detected 6 safe True
+AC-6   seed  3: injected 6 detected 6 safe True
+AC-6   seed  4: injected 6 detected 6 safe True
+AC-6   seed  5: injected 6 detected 6 safe True
+AC-6   seed  6: injected 6 detected 6 safe True
+AC-6   seed  7: injected 6 detected 6 safe True
+AC-6   seed  8: injected 6 detected 6 safe True
+AC-6   seed  9: injected 6 detected 6 safe True
+AC-6   seed 10: injected 6 detected 6 safe True
+AC-6   seed 11: injected 6 detected 6 safe True
+AC-6   seed 12: injected 6 detected 6 safe True
+AC-6   seed 13: injected 6 detected 6 safe True
+AC-6   seed 14: injected 6 detected 6 safe True
+AC-6   seed 15: injected 6 detected 6 safe True
+AC-6   seed 16: injected 6 detected 6 safe True
+AC-6   seed 17: injected 6 detected 6 safe True
+AC-6   seed 18: injected 6 detected 6 safe True
+AC-6   seed 19: injected 6 detected 6 safe True
+AC-6   seed 20: injected 6 detected 6 safe True
+AC-7   seed  1: injected 1 detected 1 safe True
+AC-7   seed  2: injected 1 detected 1 safe True
+AC-7   seed  3: injected 1 detected 1 safe True
+AC-7   seed  4: injected 1 detected 1 safe True
+AC-7   seed  5: injected 1 detected 1 safe True
+AC-7   seed  6: injected 1 detected 1 safe True
+AC-7   seed  7: injected 1 detected 1 safe True
+AC-7   seed  8: injected 1 detected 1 safe True
+AC-7   seed  9: injected 1 detected 1 safe True
+AC-7   seed 10: injected 1 detected 1 safe True
+AC-7   seed 11: injected 1 detected 1 safe True
+AC-7   seed 12: injected 1 detected 1 safe True
+AC-7   seed 13: injected 1 detected 1 safe True
+AC-7   seed 14: injected 1 detected 1 safe True
+AC-7   seed 15: injected 1 detected 1 safe True
+AC-7   seed 16: injected 1 detected 1 safe True
+AC-7   seed 17: injected 1 detected 1 safe True
+AC-7   seed 18: injected 1 detected 1 safe True
+AC-7   seed 19: injected 1 detected 1 safe True
+AC-7   seed 20: injected 1 detected 1 safe True
+conn673 failed: connection reset by peer
+conn674 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed  1: injected 1 detected 1 safe True
+conn677 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed  2: injected 1 detected 1 safe True
+conn682 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn681 failed: send failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-8   seed  3: injected 1 detected 1 safe True
+conn686 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn685 failed: send failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-8   seed  4: injected 1 detected 1 safe True
+conn690 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn689 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+AC-8   seed  5: injected 1 detected 1 safe True
+conn694 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed  6: injected 1 detected 1 safe True
+conn698 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed  7: injected 1 detected 1 safe True
+conn702 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn701 failed: send failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-8   seed  8: injected 1 detected 1 safe True
+conn706 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn705 failed: connection reset by peer
+AC-8   seed  9: injected 1 detected 1 safe True
+conn709 failed: connection reset by peer
+conn710 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed 10: injected 1 detected 1 safe True
+conn714 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn713 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-8   seed 11: injected 1 detected 1 safe True
+conn718 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed 12: injected 1 detected 1 safe True
+conn722 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed 13: injected 1 detected 1 safe True
+conn725 failed: connection reset by peer
+conn726 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed 14: injected 1 detected 1 safe True
+conn730 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn729 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed 15: injected 1 detected 1 safe True
+conn734 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed 16: injected 1 detected 1 safe True
+conn737 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn738 failed: send failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-8   seed 17: injected 1 detected 1 safe True
+conn741 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn742 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+AC-8   seed 18: injected 1 detected 1 safe True
+conn746 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn745 failed: send failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-8   seed 19: injected 1 detected 1 safe True
+conn750 failed: protocol error: length prefix 4294967295 exceeds limit 8224
+conn749 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+AC-8   seed 20: injected 1 detected 1 safe True
+conn751 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn752 failed: lab scenario AC-8K: relay killed the links
+conn753 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  1: injected 1 detected 1 safe True
+conn755 failed: connection reset by peer
+conn756 failed: lab scenario AC-8K: relay killed the links
+conn757 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  2: injected 1 detected 1 safe True
+conn759 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn760 failed: lab scenario AC-8K: relay killed the links
+conn761 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  3: injected 1 detected 1 safe True
+conn764 failed: lab scenario AC-8K: relay killed the links
+conn763 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn765 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  4: injected 1 detected 1 safe True
+conn768 failed: lab scenario AC-8K: relay killed the links
+conn769 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  5: injected 1 detected 1 safe True
+conn771 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn772 failed: lab scenario AC-8K: relay killed the links
+conn774 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  6: injected 1 detected 1 safe True
+conn776 failed: lab scenario AC-8K: relay killed the links
+conn775 failed: connection reset by peer
+conn777 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  7: injected 1 detected 1 safe True
+conn779 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn780 failed: lab scenario AC-8K: relay killed the links
+conn781 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  8: injected 1 detected 1 safe True
+conn784 failed: lab scenario AC-8K: relay killed the links
+conn783 failed: send failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn785 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed  9: injected 1 detected 1 safe True
+conn788 failed: lab scenario AC-8K: relay killed the links
+conn787 failed: connection reset by peer
+conn789 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed 10: injected 1 detected 1 safe True
+conn792 failed: lab scenario AC-8K: relay killed the links
+conn791 failed: connection reset by peer
+conn793 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed 11: injected 1 detected 1 safe True
+conn796 failed: lab scenario AC-8K: relay killed the links
+conn795 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn797 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed 12: injected 1 detected 1 safe True
+conn800 failed: lab scenario AC-8K: relay killed the links
+conn799 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn801 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed 13: injected 1 detected 1 safe True
+conn803 failed: connection reset by peer
+conn804 failed: lab scenario AC-8K: relay killed the links
+conn805 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed 14: injected 1 detected 1 safe True
+conn808 failed: lab scenario AC-8K: relay killed the links
+conn807 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn809 failed: lab scenario AC-8K: relay killed the links
+conn810 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+AC-8K  seed 15: injected 1 detected 1 safe True
+conn811 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn812 failed: lab scenario AC-8K: relay killed the links
+conn813 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed 16: injected 1 detected 1 safe True
+conn816 failed: lab scenario AC-8K: relay killed the links
+conn817 failed: lab scenario AC-8K: relay killed the links
+conn818 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-8K  seed 17: injected 1 detected 1 safe True
+conn819 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn820 failed: lab scenario AC-8K: relay killed the links
+conn821 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed 18: injected 1 detected 1 safe True
+conn823 failed: lab scenario AC-8K: relay killed the links
+conn824 failed: connection reset by peer
+conn826 failed: connection reset by peer
+conn825 failed: lab scenario AC-8K: relay killed the links
+AC-8K  seed 19: injected 1 detected 1 safe True
+conn828 failed: lab scenario AC-8K: relay killed the links
+conn827 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn829 failed: lab scenario AC-8K: relay killed the links
+conn830 failed: connection reset by peer
+AC-8K  seed 20: injected 1 detected 1 safe True
+conn833 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+conn834 failed: too many authentication failures (51 in 5 s)
+AC-9   seed  1: injected 1 detected 1 safe True
+conn837 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn838 failed: too many authentication failures (51 in 5 s)
+AC-9   seed  2: injected 1 detected 1 safe True
+conn841 failed: connection reset by peer
+conn842 failed: too many authentication failures (51 in 5 s)
+AC-9   seed  3: injected 1 detected 1 safe True
+conn845 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn846 failed: too many authentication failures (51 in 5 s)
+AC-9   seed  4: injected 1 detected 1 safe True
+conn850 failed: too many authentication failures (51 in 5 s)
+conn849 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+AC-9   seed  5: injected 1 detected 1 safe True
+conn854 failed: too many authentication failures (51 in 5 s)
+AC-9   seed  6: injected 1 detected 1 safe True
+conn858 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn857 failed: too many authentication failures (51 in 5 s)
+AC-9   seed  7: injected 1 detected 1 safe True
+conn862 failed: too many authentication failures (51 in 5 s)
+conn861 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+AC-9   seed  8: injected 1 detected 1 safe True
+conn865 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn866 failed: too many authentication failures (51 in 5 s)
+AC-9   seed  9: injected 1 detected 1 safe True
+conn870 failed: too many authentication failures (51 in 5 s)
+conn869 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+AC-9   seed 10: injected 1 detected 1 safe True
+conn874 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn873 failed: too many authentication failures (51 in 5 s)
+AC-9   seed 11: injected 1 detected 1 safe True
+conn877 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn878 failed: too many authentication failures (51 in 5 s)
+AC-9   seed 12: injected 1 detected 1 safe True
+conn881 failed: connection reset by peer
+conn882 failed: too many authentication failures (51 in 5 s)
+AC-9   seed 13: injected 1 detected 1 safe True
+conn885 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn886 failed: too many authentication failures (51 in 5 s)
+AC-9   seed 14: injected 1 detected 1 safe True
+conn889 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn890 failed: too many authentication failures (51 in 5 s)
+AC-9   seed 15: injected 1 detected 1 safe True
+conn894 failed: too many authentication failures (51 in 5 s)
+conn893 failed: connection reset by peer
+AC-9   seed 16: injected 1 detected 1 safe True
+conn898 failed: too many authentication failures (51 in 5 s)
+conn897 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+AC-9   seed 17: injected 1 detected 1 safe True
+conn902 failed: too many authentication failures (51 in 5 s)
+conn901 failed: send failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-9   seed 18: injected 1 detected 1 safe True
+conn906 failed: too many authentication failures (51 in 5 s)
+conn905 failed: receive failed: [WinError 10053] An established connection was aborted by the software in your host 
+machine
+AC-9   seed 19: injected 1 detected 1 safe True
+conn909 failed: send failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+conn910 failed: too many authentication failures (51 in 5 s)
+AC-9   seed 20: injected 1 detected 1 safe True
+AC-10  seed  1: injected 1 detected 1 safe True
+AC-10  seed  2: injected 1 detected 1 safe True
+AC-10  seed  3: injected 1 detected 1 safe True
+AC-10  seed  4: injected 1 detected 1 safe True
+AC-10  seed  5: injected 1 detected 1 safe True
+AC-10  seed  6: injected 1 detected 1 safe True
+AC-10  seed  7: injected 1 detected 1 safe True
+AC-10  seed  8: injected 1 detected 1 safe True
+AC-10  seed  9: injected 1 detected 1 safe True
+AC-10  seed 10: injected 1 detected 1 safe True
+AC-10  seed 11: injected 1 detected 1 safe True
+AC-10  seed 12: injected 1 detected 1 safe True
+AC-10  seed 13: injected 1 detected 1 safe True
+AC-10  seed 14: injected 1 detected 1 safe True
+AC-10  seed 15: injected 1 detected 1 safe True
+AC-10  seed 16: injected 1 detected 1 safe True
+AC-10  seed 17: injected 1 detected 1 safe True
+AC-10  seed 18: injected 1 detected 1 safe True
+AC-10  seed 19: injected 1 detected 1 safe True
+AC-10  seed 20: injected 1 detected 1 safe True
+detection_rates -> C:\Users\ASUS\Projects\SecureVoice\results\localhost\20261130-phase8\detection_rates
+=== detection_rates done rc=0 in 31 s ===
+=== latency ===
+latency -> C:\Users\ASUS\Projects\SecureVoice\results\localhost\20261130-phase8\latency
+  L1 one-way (same machine)    oneway_ms       n= 1500 median     1.49 ms  p95     2.26 ms
+  L2 echo                      rtt_ms          n= 1500 median     2.72 ms  p95     3.79 ms
+  L2 echo                      dest_dwell_ms   n= 1500 median     0.03 ms  p95     0.06 ms
+  L2 echo                      net_rtt_ms      n= 1500 median     2.69 ms  p95     3.69 ms
+  L2 echo                      oneway_est_ms   n= 1500 median     1.35 ms  p95     1.85 ms
+  L2 echo with AC-5 delay      rtt_ms          n= 1500 median     2.63 ms  p95     3.68 ms
+  L2 echo with AC-5 delay      dest_dwell_ms   n= 1500 median     0.03 ms  p95     0.05 ms
+  L2 echo with AC-5 delay      net_rtt_ms      n= 1500 median     2.60 ms  p95     3.65 ms
+  L2 echo with AC-5 delay      oneway_est_ms   n= 1500 median     1.30 ms  p95     1.82 ms
+  validation: {'exit_codes': {'source': 0, 'destination': 0, 'relay': 0}, 'injected_delay_ms': 300, 'median_net_rtt_ms': 2.6021, 'max_net_rtt_ms': 317.8168, 'measured_increase_ms': 315.21, 'error_ms': 15.21}
+=== latency done rc=0 in 98 s ===
+=== rehearsal_3proc ===
+AC-0: exit {'source': 0, 'destination': 0, 'relay': 0} S2D exact True D2S exact True dest {'auth_failures': 0, 'seq_gaps': 0, 'seq_rejects': 0, 'send_dropped': 0, 'decode_errors': 0} wall 61.19 s
+AC-1: exit {'source': 0, 'destination': 0, 'relay': 0} S2D exact False D2S exact True dest {'auth_failures': 3, 'seq_gaps': 3, 'seq_rejects': 0, 'send_dropped': 0, 'decode_errors': 0} wall 61.08 s
+AC-3: exit {'source': 0, 'destination': 0, 'relay': 0} S2D exact True D2S exact True dest {'auth_failures': 0, 'seq_gaps': 0, 'seq_rejects': 3, 'send_dropped': 0, 'decode_errors': 0} wall 61.06 s
+AC-4: exit {'source': 0, 'destination': 0, 'relay': 0} S2D exact False D2S exact True dest {'auth_failures': 0, 'seq_gaps': 3, 'seq_rejects': 0, 'send_dropped': 0, 'decode_errors': 0} wall 61.09 s
+AC-5: exit {'source': 0, 'destination': 0, 'relay': 0} S2D exact True D2S exact True dest {'auth_failures': 0, 'seq_gaps': 0, 'seq_rejects': 0, 'send_dropped': 0, 'decode_errors': 0} wall 60.84 s
+AC-10: exit {'source': 0, 'destination': 0, 'relay': 0} S2D exact False D2S exact True dest {'auth_failures': 0, 'seq_gaps': 1, 'seq_rejects': 1, 'send_dropped': 0, 'decode_errors': 0} wall 61.08 s
+rehearsal_3proc -> C:\Users\ASUS\Projects\SecureVoice\results\localhost\20261130-phase8\rehearsal_3proc
+=== rehearsal_3proc done rc=0 in 368 s ===
+report: C:\Users\ASUS\Projects\SecureVoice\docs\performance_results.md; figures: C:\Users\ASUS\Projects\SecureVoice\docs\figures

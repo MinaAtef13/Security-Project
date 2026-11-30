@@ -1,0 +1,125 @@
+{
+ "state": "listening",
+ "source_peer": [
+  "127.0.0.1",
+  56490
+ ],
+ "listen": [
+  "127.0.0.1",
+  56489
+ ],
+ "destination": [
+  "127.0.0.1",
+  56488
+ ],
+ "source_link": {
+  "status": "not connected"
+ },
+ "destination_link": {
+  "status": "not connected"
+ },
+ "sessions": 1,
+ "rejected_clients": 0,
+ "scenario": "AC-4",
+ "observer": {
+  "frames": {
+   "S2D": 3122,
+   "D2S": 3122
+  },
+  "bytes": {
+   "S2D": 7843555,
+   "D2S": 7843555
+  },
+  "by_type": {
+   "HELLO": 1,
+   "HELLO_ACK": 1,
+   "CONFIRM": 2,
+   "AUDIO": 6002,
+   "PING": 118,
+   "PONG": 118,
+   "BYE": 2
+  },
+  "fps": {
+   "S2D": 45,
+   "D2S": 45
+  },
+  "bitrate_bps": {
+   "S2D": 858560,
+   "D2S": 858560
+  },
+  "jitter": {
+   "S2D": {
+    "mean_ms": 19.187999999849126,
+    "std_ms": 8.812301405953681
+   },
+   "D2S": {
+    "mean_ms": 19.187999999849126,
+    "std_ms": 8.307626378789232
+   }
+  },
+  "most_common_wire_size": 2612,
+  "cipher_bytes": 15461920,
+  "entropy_bits_per_byte": 7.99998907057089,
+  "chi_square_uniform": 234.26117946542212,
+  "public_handshake": {
+   "HELLO": {
+    "proto": 2,
+    "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+    "codec": "affine25-playfair5+aes256gcm",
+    "build": "0.3.0+82d36a4531d3",
+    "rate": 16000,
+    "channels": 1,
+    "chunk_ms": 20,
+    "salt": "d8303986e1a25a99fc80276233f2456e"
+   },
+   "HELLO_ACK": {
+    "proto": 2,
+    "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+    "codec": "affine25-playfair5+aes256gcm",
+    "build": "0.3.0+82d36a4531d3",
+    "rate": 16000,
+    "channels": 1,
+    "chunk_ms": 20,
+    "salt": "d43e4c6b7aa8701c46d19d101a3a5e4f"
+   }
+  }
+ },
+ "events": [
+  {
+   "t_wall": 1795997208.2789457,
+   "kind": "scenario",
+   "detail": "armed AC-4 Drop the selected audio frames [S2D, audio frame #500, count 3, seed 401]"
+  },
+  {
+   "t_wall": 1795997208.288977,
+   "kind": "relay",
+   "detail": "LAB RELAY - application-owned MITM simulation for SecureVoice only. No keys; headers and ciphertext only. Listening on 127.0.0.1:56489; destination 127.0.0.1:56488"
+  },
+  {
+   "t_wall": 1795997208.602051,
+   "kind": "link",
+   "detail": "source 127.0.0.1:56490 <-> destination 127.0.0.1:56488 linked (session #1)"
+  },
+  {
+   "t_wall": 1795997218.5916793,
+   "kind": "AC-4",
+   "detail": "dropped seq=519"
+  },
+  {
+   "t_wall": 1795997218.6235893,
+   "kind": "AC-4",
+   "detail": "dropped seq=520"
+  },
+  {
+   "t_wall": 1795997218.6388853,
+   "kind": "AC-4",
+   "detail": "dropped seq=521"
+  },
+  {
+   "t_wall": 1795997268.5985765,
+   "kind": "link",
+   "detail": "session #1 ended: source='peer closed the connection' destination='peer closed the connection'"
+  }
+ ],
+ "build": "0.3.0+82d36a4531d3"
+}

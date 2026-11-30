@@ -1,0 +1,15 @@
+[project]
+name = "securevoice"
+version = "0.3.0"
+description = "CS401 SecureVoice: Affine -> Playfair -> AES-256-GCM encrypted bidirectional voice with controlled MITM lab"
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+addopts = "-ra -m \"not hardware and not slow\""
+markers = [
+    "hardware: needs real audio devices (opens the microphone / plays sound); run with -m hardware",
+    "timing: asserts on wall-clock timing or throughput; the report reruns these 3 times",
+    "slow: real-time runs of about a minute (Phase 8); run with -m slow or via tools/run_test_report.py",
+]

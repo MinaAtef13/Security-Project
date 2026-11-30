@@ -1,0 +1,115 @@
+{
+ "state": "listening",
+ "source_peer": [
+  "127.0.0.1",
+  53721
+ ],
+ "listen": [
+  "127.0.0.1",
+  53720
+ ],
+ "destination": [
+  "127.0.0.1",
+  53719
+ ],
+ "source_link": {
+  "status": "not connected"
+ },
+ "destination_link": {
+  "status": "not connected"
+ },
+ "sessions": 1,
+ "rejected_clients": 0,
+ "scenario": "AC-5",
+ "observer": {
+  "frames": {
+   "S2D": 3122,
+   "D2S": 3121
+  },
+  "bytes": {
+   "S2D": 7843555,
+   "D2S": 7843499
+  },
+  "by_type": {
+   "HELLO": 1,
+   "HELLO_ACK": 1,
+   "CONFIRM": 2,
+   "AUDIO": 6002,
+   "PING": 118,
+   "PONG": 118,
+   "BYE": 1
+  },
+  "fps": {
+   "S2D": 55,
+   "D2S": 53
+  },
+  "bitrate_bps": {
+   "S2D": 1067520,
+   "D2S": 1046176
+  },
+  "jitter": {
+   "S2D": {
+    "mean_ms": 19.18599999998696,
+    "std_ms": 8.354603763479263
+   },
+   "D2S": {
+    "mean_ms": 19.21999999997206,
+    "std_ms": 8.37589398584424
+   }
+  },
+  "most_common_wire_size": 2612,
+  "cipher_bytes": 15461900,
+  "entropy_bits_per_byte": 7.999990301368365,
+  "chi_square_uniform": 207.93764181633563,
+  "public_handshake": {
+   "HELLO": {
+    "proto": 2,
+    "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+    "codec": "affine25-playfair5+aes256gcm",
+    "build": "0.3.0+82d36a4531d3",
+    "rate": 16000,
+    "channels": 1,
+    "chunk_ms": 20,
+    "salt": "700e9fc98964846f1a52e24bc63dffbb"
+   },
+   "HELLO_ACK": {
+    "proto": 2,
+    "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+    "codec": "affine25-playfair5+aes256gcm",
+    "build": "0.3.0+82d36a4531d3",
+    "rate": 16000,
+    "channels": 1,
+    "chunk_ms": 20,
+    "salt": "8f3eb71f557089ebddbb4e71750b17af"
+   }
+  }
+ },
+ "events": [
+  {
+   "t_wall": 1795997269.3612545,
+   "kind": "scenario",
+   "detail": "armed AC-5 Delay the selected frames by delay_ms before forwarding [S2D, audio frame #500, count 1, delay 300 ms, seed 401]"
+  },
+  {
+   "t_wall": 1795997269.3712056,
+   "kind": "relay",
+   "detail": "LAB RELAY - application-owned MITM simulation for SecureVoice only. No keys; headers and ciphertext only. Listening on 127.0.0.1:53720; destination 127.0.0.1:53719"
+  },
+  {
+   "t_wall": 1795997269.6575341,
+   "kind": "link",
+   "detail": "source 127.0.0.1:53721 <-> destination 127.0.0.1:53719 linked (session #1)"
+  },
+  {
+   "t_wall": 1795997279.6625564,
+   "kind": "AC-5",
+   "detail": "delayed seq=519 by 300 ms"
+  },
+  {
+   "t_wall": 1795997329.6633108,
+   "kind": "link",
+   "detail": "session #1 ended: source='peer closed the connection' destination='closed locally'"
+  }
+ ],
+ "build": "0.3.0+82d36a4531d3"
+}

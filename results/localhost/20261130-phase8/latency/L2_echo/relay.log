@@ -1,0 +1,49 @@
+LAB RELAY - application-owned MITM simulation for SecureVoice only. No keys; headers and ciphertext only. Build 0.3.0+82d36a4531d3.
+02:02:36 [relay] LAB RELAY - application-owned MITM simulation for SecureVoice only. No keys; headers and ciphertext only. Listening on 127.0.0.1:58243; destination 127.0.0.1:58241
+02:02:37 [link] source 127.0.0.1:58244 <-> destination 127.0.0.1:58241 linked (session #1)
+02:03:09 [link] session #1 ended: source='closed locally' destination='peer closed the connection'
+02:03:09 [relay] stopped
+{
+  "frames": {
+    "S2D": 1565,
+    "D2S": 1566
+  },
+  "bytes": {
+    "S2D": 3922139,
+    "D2S": 3922195
+  },
+  "by_type": {
+    "HELLO": 1,
+    "HELLO_ACK": 1,
+    "CONFIRM": 2,
+    "AUDIO": 3002,
+    "PING": 62,
+    "PONG": 62,
+    "BYE": 1
+  },
+  "most_common_wire_size": 2612,
+  "entropy_bits_per_byte": 7.999976667301883,
+  "chi_square_uniform": 250.01720920342115,
+  "public_handshake": {
+    "HELLO": {
+      "proto": 2,
+      "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+      "codec": "affine25-playfair5+aes256gcm",
+      "build": "0.3.0+82d36a4531d3",
+      "rate": 16000,
+      "channels": 1,
+      "chunk_ms": 20,
+      "salt": "92c237f3c5c04513b1534687c350f9a1"
+    },
+    "HELLO_ACK": {
+      "proto": 2,
+      "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+      "codec": "affine25-playfair5+aes256gcm",
+      "build": "0.3.0+82d36a4531d3",
+      "rate": 16000,
+      "channels": 1,
+      "chunk_ms": 20,
+      "salt": "dd4a9d26d1b3dd65272ce0d187a615c0"
+    }
+  }
+}

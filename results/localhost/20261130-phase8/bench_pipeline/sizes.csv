@@ -1,0 +1,9 @@
+stage,bytes_per_frame,ratio_vs_pcm,kbit_per_s
+PCM input,640,1.0,256.0
+L0 encoding (letters),2560,4.0,1024.0
+L1 Affine25,2560,4.0,1024.0
+L2 Playfair5 (ASCII),2560,4.0,1024.0
+L3 AES-GCM body (+16 B tag),2576,4.025,1030.4
+full: on wire (+32 B header +4 B length),2612,4.0812,1044.8
+aes_only: on wire,692,1.0813,276.8
+plaintext: on wire,676,1.0562,270.4

@@ -1,0 +1,125 @@
+{
+ "state": "listening",
+ "source_peer": [
+  "127.0.0.1",
+  52174
+ ],
+ "listen": [
+  "127.0.0.1",
+  52173
+ ],
+ "destination": [
+  "127.0.0.1",
+  52172
+ ],
+ "source_link": {
+  "status": "not connected"
+ },
+ "destination_link": {
+  "status": "not connected"
+ },
+ "sessions": 1,
+ "rejected_clients": 0,
+ "scenario": "AC-1",
+ "observer": {
+  "frames": {
+   "S2D": 3122,
+   "D2S": 3122
+  },
+  "bytes": {
+   "S2D": 7843555,
+   "D2S": 7843555
+  },
+  "by_type": {
+   "HELLO": 1,
+   "HELLO_ACK": 1,
+   "CONFIRM": 2,
+   "AUDIO": 6002,
+   "PING": 118,
+   "PONG": 118,
+   "BYE": 2
+  },
+  "fps": {
+   "S2D": 47,
+   "D2S": 47
+  },
+  "bitrate_bps": {
+   "S2D": 900352,
+   "D2S": 900352
+  },
+  "jitter": {
+   "S2D": {
+    "mean_ms": 19.187999999849126,
+    "std_ms": 8.866603410890534
+   },
+   "D2S": {
+    "mean_ms": 19.187999999849126,
+    "std_ms": 8.924161363760344
+   }
+  },
+  "most_common_wire_size": 2612,
+  "cipher_bytes": 15461920,
+  "entropy_bits_per_byte": 7.999988244649903,
+  "chi_square_uniform": 252.0287508925153,
+  "public_handshake": {
+   "HELLO": {
+    "proto": 2,
+    "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+    "codec": "affine25-playfair5+aes256gcm",
+    "build": "0.3.0+82d36a4531d3",
+    "rate": 16000,
+    "channels": 1,
+    "chunk_ms": 20,
+    "salt": "bf8b9c64e47c4562da2db52813e72038"
+   },
+   "HELLO_ACK": {
+    "proto": 2,
+    "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+    "codec": "affine25-playfair5+aes256gcm",
+    "build": "0.3.0+82d36a4531d3",
+    "rate": 16000,
+    "channels": 1,
+    "chunk_ms": 20,
+    "salt": "cef4447c643db0b62031a55a0a3105f5"
+   }
+  }
+ },
+ "events": [
+  {
+   "t_wall": 1795997086.0675054,
+   "kind": "scenario",
+   "detail": "armed AC-1 Flip one ciphertext bit in the selected audio frames [S2D, audio frame #500, count 3, seed 401]"
+  },
+  {
+   "t_wall": 1795997086.0768745,
+   "kind": "relay",
+   "detail": "LAB RELAY - application-owned MITM simulation for SecureVoice only. No keys; headers and ciphertext only. Listening on 127.0.0.1:52173; destination 127.0.0.1:52172"
+  },
+  {
+   "t_wall": 1795997086.4013095,
+   "kind": "link",
+   "detail": "source 127.0.0.1:52174 <-> destination 127.0.0.1:52172 linked (session #1)"
+  },
+  {
+   "t_wall": 1795997096.394049,
+   "kind": "AC-1",
+   "detail": "flipped 1 bit at body offset 2038 seq=519"
+  },
+  {
+   "t_wall": 1795997096.410627,
+   "kind": "AC-1",
+   "detail": "flipped 1 bit at body offset 1751 seq=520"
+  },
+  {
+   "t_wall": 1795997096.4428093,
+   "kind": "AC-1",
+   "detail": "flipped 1 bit at body offset 2336 seq=521"
+  },
+  {
+   "t_wall": 1795997146.3943636,
+   "kind": "link",
+   "detail": "session #1 ended: source='peer closed the connection' destination='peer closed the connection'"
+  }
+ ],
+ "build": "0.3.0+82d36a4531d3"
+}

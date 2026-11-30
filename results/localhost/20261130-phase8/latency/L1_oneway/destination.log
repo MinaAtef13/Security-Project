@@ -1,0 +1,10 @@
+BUILD 0.3.0+82d36a4531d3
+LISTENING 127.0.0.1:61924
+CONNECTED from 127.0.0.1:61927
+KEY BUNDLE fingerprint 4AD6-6556-3E81-8906 (compare on both endpoints)
+HANDSHAKE OK role=destination session=a543cc927f947117 16000 Hz, 1 ch, int16, 20 ms chunks mode=AES-256-GCM + Affine25/Playfair5
+STREAMS COMPLETE
+connection: status=closed reason='peer closed the connection' frames tx/rx=61/1562 bytes tx/rx=3899/3921955 send_dropped=0 protocol_errors=0
+channel: secure=True confirmed=True msgs tx/rx=61/1562 pings=29 pongs=29 RTT=1.17 ms avg / 0.81 ms last auth_failures=0 seq_gaps=0 seq_rejects=0 header_errors=0 bye_received=True
+voice: chunks tx/rx=0/1500 pcm bytes tx/rx=0/960000 eos tx/rx=True/True decode_errors=0
+TIMING written to C:\Users\ASUS\Projects\SecureVoice\results\localhost\20261130-phase8\latency\L1_oneway\dest

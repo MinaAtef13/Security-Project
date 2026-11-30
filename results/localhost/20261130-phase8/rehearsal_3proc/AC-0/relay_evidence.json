@@ -1,0 +1,105 @@
+{
+ "state": "listening",
+ "source_peer": [
+  "127.0.0.1",
+  49157
+ ],
+ "listen": [
+  "127.0.0.1",
+  49156
+ ],
+ "destination": [
+  "127.0.0.1",
+  49155
+ ],
+ "source_link": {
+  "status": "not connected"
+ },
+ "destination_link": {
+  "status": "not connected"
+ },
+ "sessions": 1,
+ "rejected_clients": 0,
+ "scenario": "AC-0 (passthrough)",
+ "observer": {
+  "frames": {
+   "S2D": 3122,
+   "D2S": 3121
+  },
+  "bytes": {
+   "S2D": 7843555,
+   "D2S": 7843499
+  },
+  "by_type": {
+   "HELLO": 1,
+   "HELLO_ACK": 1,
+   "CONFIRM": 2,
+   "AUDIO": 6002,
+   "PING": 118,
+   "PONG": 118,
+   "BYE": 1
+  },
+  "fps": {
+   "S2D": 48,
+   "D2S": 47
+  },
+  "bitrate_bps": {
+   "S2D": 921248,
+   "D2S": 920800
+  },
+  "jitter": {
+   "S2D": {
+    "mean_ms": 19.188000000081956,
+    "std_ms": 8.984912683462316
+   },
+   "D2S": {
+    "mean_ms": 19.218000000109896,
+    "std_ms": 9.055963555953069
+   }
+  },
+  "most_common_wire_size": 2612,
+  "cipher_bytes": 15461900,
+  "entropy_bits_per_byte": 7.999989173415985,
+  "chi_square_uniform": 232.07905160426594,
+  "public_handshake": {
+   "HELLO": {
+    "proto": 2,
+    "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+    "codec": "affine25-playfair5+aes256gcm",
+    "build": "0.3.0+82d36a4531d3",
+    "rate": 16000,
+    "channels": 1,
+    "chunk_ms": 20,
+    "salt": "e1d0817483f3ef40bc2e6381de4f169e"
+   },
+   "HELLO_ACK": {
+    "proto": 2,
+    "suite": "AFFINE25-PLAYFAIR5-AES256GCM/v1",
+    "codec": "affine25-playfair5+aes256gcm",
+    "build": "0.3.0+82d36a4531d3",
+    "rate": 16000,
+    "channels": 1,
+    "chunk_ms": 20,
+    "salt": "9b87ffc59f6c46a663f29b1663405bc5"
+   }
+  }
+ },
+ "events": [
+  {
+   "t_wall": 1795997024.9585817,
+   "kind": "relay",
+   "detail": "LAB RELAY - application-owned MITM simulation for SecureVoice only. No keys; headers and ciphertext only. Listening on 127.0.0.1:49156; destination 127.0.0.1:49155"
+  },
+  {
+   "t_wall": 1795997025.295358,
+   "kind": "link",
+   "detail": "source 127.0.0.1:49157 <-> destination 127.0.0.1:49155 linked (session #1)"
+  },
+  {
+   "t_wall": 1795997085.3071854,
+   "kind": "link",
+   "detail": "session #1 ended: source='peer closed the connection' destination='closed locally'"
+  }
+ ],
+ "build": "0.3.0+82d36a4531d3"
+}

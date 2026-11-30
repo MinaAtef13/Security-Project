@@ -1,0 +1,11 @@
+AC-1 & Ciphertext bit flip & auth failure & 60/60 & [0.94, 1.00] \\
+AC-2 & Header (AAD) tamper & auth failure & 60/60 & [0.94, 1.00] \\
+AC-3 & Replay & replay reject & 60/60 & [0.94, 1.00] \\
+AC-4 & Drop & gap & 60/60 & [0.94, 1.00] \\
+AC-5 & Delay 200 ms & audio intact & \multicolumn{2}{c}{n/a (delay only)} \\
+AC-6 & Forged frame + BYE & auth failure & 120/120 & [0.97, 1.00] \\
+AC-7 & Handshake salt tamper & key confirm. & 20/20 & [0.84, 1.00] \\
+AC-8 & Corrupt length prefix & safe fail & 20/20 & [0.84, 1.00] \\
+AC-8K & Kill both links & link loss & 20/20 & [0.84, 1.00] \\
+AC-9 & Flood (60 forged) & abort & 20/20 & [0.84, 1.00] \\
+AC-10 & Reorder & late reject & 20/20 & [0.84, 1.00] \\

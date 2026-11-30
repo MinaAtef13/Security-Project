@@ -1,0 +1,51 @@
+{
+ "scenario": "AC-4",
+ "seconds_requested": 60.0,
+ "wall_s": 61.09,
+ "exit_codes": {
+  "source": 0,
+  "destination": 0,
+  "relay": 0
+ },
+ "builds": {
+  "source": "0.3.0+82d36a4531d3",
+  "destination": "0.3.0+82d36a4531d3",
+  "relay": "0.3.0+82d36a4531d3"
+ },
+ "s2d_byte_exact": false,
+ "d2s_byte_exact": true,
+ "s2d_received_s": 59.94,
+ "d2s_received_s": 60.0,
+ "s2d_missing_chunks": 3,
+ "d2s_missing_chunks": 0,
+ "destination": {
+  "auth_failures": 0,
+  "seq_gaps": 3,
+  "seq_rejects": 0,
+  "send_dropped": 0,
+  "decode_errors": 0
+ },
+ "source": {
+  "auth_failures": 0,
+  "seq_gaps": 0,
+  "seq_rejects": 0,
+  "send_dropped": 0,
+  "decode_errors": 0
+ },
+ "streams_complete": {
+  "source": true,
+  "destination": true
+ },
+ "relay_sessions": 1,
+ "relay_rejected_clients": 0,
+ "relay_wire_size": 2612,
+ "relay_entropy_bits_per_byte": 7.99998907057089,
+ "relay_events": [
+  "armed AC-4 Drop the selected audio frames [S2D, audio frame #500, count 3, seed 401]",
+  "source 127.0.0.1:56490 <-> destination 127.0.0.1:56488 linked (session #1)",
+  "dropped seq=519",
+  "dropped seq=520",
+  "dropped seq=521",
+  "session #1 ended: source='peer closed the connection' destination='peer closed the connection'"
+ ]
+}

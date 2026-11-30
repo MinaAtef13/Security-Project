@@ -1,0 +1,301 @@
+[
+ {
+  "scenario": "AC-0",
+  "seconds_requested": 60.0,
+  "wall_s": 61.19,
+  "exit_codes": {
+   "source": 0,
+   "destination": 0,
+   "relay": 0
+  },
+  "builds": {
+   "source": "0.3.0+82d36a4531d3",
+   "destination": "0.3.0+82d36a4531d3",
+   "relay": "0.3.0+82d36a4531d3"
+  },
+  "s2d_byte_exact": true,
+  "d2s_byte_exact": true,
+  "s2d_received_s": 60.0,
+  "d2s_received_s": 60.0,
+  "s2d_missing_chunks": 0,
+  "d2s_missing_chunks": 0,
+  "destination": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "source": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "streams_complete": {
+   "source": true,
+   "destination": true
+  },
+  "relay_sessions": 1,
+  "relay_rejected_clients": 0,
+  "relay_wire_size": 2612,
+  "relay_entropy_bits_per_byte": 7.999989173415985,
+  "relay_events": [
+   "source 127.0.0.1:49157 <-> destination 127.0.0.1:49155 linked (session #1)",
+   "session #1 ended: source='peer closed the connection' destination='closed locally'"
+  ]
+ },
+ {
+  "scenario": "AC-1",
+  "seconds_requested": 60.0,
+  "wall_s": 61.08,
+  "exit_codes": {
+   "source": 0,
+   "destination": 0,
+   "relay": 0
+  },
+  "builds": {
+   "source": "0.3.0+82d36a4531d3",
+   "destination": "0.3.0+82d36a4531d3",
+   "relay": "0.3.0+82d36a4531d3"
+  },
+  "s2d_byte_exact": false,
+  "d2s_byte_exact": true,
+  "s2d_received_s": 59.94,
+  "d2s_received_s": 60.0,
+  "s2d_missing_chunks": 3,
+  "d2s_missing_chunks": 0,
+  "destination": {
+   "auth_failures": 3,
+   "seq_gaps": 3,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "source": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "streams_complete": {
+   "source": true,
+   "destination": true
+  },
+  "relay_sessions": 1,
+  "relay_rejected_clients": 0,
+  "relay_wire_size": 2612,
+  "relay_entropy_bits_per_byte": 7.999988244649903,
+  "relay_events": [
+   "armed AC-1 Flip one ciphertext bit in the selected audio frames [S2D, audio frame #500, count 3, seed 401]",
+   "source 127.0.0.1:52174 <-> destination 127.0.0.1:52172 linked (session #1)",
+   "flipped 1 bit at body offset 2038 seq=519",
+   "flipped 1 bit at body offset 1751 seq=520",
+   "flipped 1 bit at body offset 2336 seq=521",
+   "session #1 ended: source='peer closed the connection' destination='peer closed the connection'"
+  ]
+ },
+ {
+  "scenario": "AC-3",
+  "seconds_requested": 60.0,
+  "wall_s": 61.06,
+  "exit_codes": {
+   "source": 0,
+   "destination": 0,
+   "relay": 0
+  },
+  "builds": {
+   "source": "0.3.0+82d36a4531d3",
+   "destination": "0.3.0+82d36a4531d3",
+   "relay": "0.3.0+82d36a4531d3"
+  },
+  "s2d_byte_exact": true,
+  "d2s_byte_exact": true,
+  "s2d_received_s": 60.0,
+  "d2s_received_s": 60.0,
+  "s2d_missing_chunks": 0,
+  "d2s_missing_chunks": 0,
+  "destination": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 3,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "source": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "streams_complete": {
+   "source": true,
+   "destination": true
+  },
+  "relay_sessions": 1,
+  "relay_rejected_clients": 0,
+  "relay_wire_size": 2612,
+  "relay_entropy_bits_per_byte": 7.999988780088284,
+  "relay_events": [
+   "armed AC-3 Replay: forward each selected frame twice [S2D, audio frame #500, count 3, seed 401]",
+   "source 127.0.0.1:57538 <-> destination 127.0.0.1:57536 linked (session #1)",
+   "replayed seq=519 (sent twice)",
+   "replayed seq=520 (sent twice)",
+   "replayed seq=521 (sent twice)",
+   "session #1 ended: source='peer closed the connection' destination='peer closed the connection'"
+  ]
+ },
+ {
+  "scenario": "AC-4",
+  "seconds_requested": 60.0,
+  "wall_s": 61.09,
+  "exit_codes": {
+   "source": 0,
+   "destination": 0,
+   "relay": 0
+  },
+  "builds": {
+   "source": "0.3.0+82d36a4531d3",
+   "destination": "0.3.0+82d36a4531d3",
+   "relay": "0.3.0+82d36a4531d3"
+  },
+  "s2d_byte_exact": false,
+  "d2s_byte_exact": true,
+  "s2d_received_s": 59.94,
+  "d2s_received_s": 60.0,
+  "s2d_missing_chunks": 3,
+  "d2s_missing_chunks": 0,
+  "destination": {
+   "auth_failures": 0,
+   "seq_gaps": 3,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "source": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "streams_complete": {
+   "source": true,
+   "destination": true
+  },
+  "relay_sessions": 1,
+  "relay_rejected_clients": 0,
+  "relay_wire_size": 2612,
+  "relay_entropy_bits_per_byte": 7.99998907057089,
+  "relay_events": [
+   "armed AC-4 Drop the selected audio frames [S2D, audio frame #500, count 3, seed 401]",
+   "source 127.0.0.1:56490 <-> destination 127.0.0.1:56488 linked (session #1)",
+   "dropped seq=519",
+   "dropped seq=520",
+   "dropped seq=521",
+   "session #1 ended: source='peer closed the connection' destination='peer closed the connection'"
+  ]
+ },
+ {
+  "scenario": "AC-5",
+  "seconds_requested": 60.0,
+  "wall_s": 60.84,
+  "exit_codes": {
+   "source": 0,
+   "destination": 0,
+   "relay": 0
+  },
+  "builds": {
+   "source": "0.3.0+82d36a4531d3",
+   "destination": "0.3.0+82d36a4531d3",
+   "relay": "0.3.0+82d36a4531d3"
+  },
+  "s2d_byte_exact": true,
+  "d2s_byte_exact": true,
+  "s2d_received_s": 60.0,
+  "d2s_received_s": 60.0,
+  "s2d_missing_chunks": 0,
+  "d2s_missing_chunks": 0,
+  "destination": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "source": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "streams_complete": {
+   "source": true,
+   "destination": true
+  },
+  "relay_sessions": 1,
+  "relay_rejected_clients": 0,
+  "relay_wire_size": 2612,
+  "relay_entropy_bits_per_byte": 7.999990301368365,
+  "relay_events": [
+   "armed AC-5 Delay the selected frames by delay_ms before forwarding [S2D, audio frame #500, count 1, delay 300 ms, seed 401]",
+   "source 127.0.0.1:53721 <-> destination 127.0.0.1:53719 linked (session #1)",
+   "delayed seq=519 by 300 ms",
+   "session #1 ended: source='peer closed the connection' destination='closed locally'"
+  ]
+ },
+ {
+  "scenario": "AC-10",
+  "seconds_requested": 60.0,
+  "wall_s": 61.08,
+  "exit_codes": {
+   "source": 0,
+   "destination": 0,
+   "relay": 0
+  },
+  "builds": {
+   "source": "0.3.0+82d36a4531d3",
+   "destination": "0.3.0+82d36a4531d3",
+   "relay": "0.3.0+82d36a4531d3"
+  },
+  "s2d_byte_exact": false,
+  "d2s_byte_exact": true,
+  "s2d_received_s": 59.98,
+  "d2s_received_s": 60.0,
+  "s2d_missing_chunks": 1,
+  "d2s_missing_chunks": 0,
+  "destination": {
+   "auth_failures": 0,
+   "seq_gaps": 1,
+   "seq_rejects": 1,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "source": {
+   "auth_failures": 0,
+   "seq_gaps": 0,
+   "seq_rejects": 0,
+   "send_dropped": 0,
+   "decode_errors": 0
+  },
+  "streams_complete": {
+   "source": true,
+   "destination": true
+  },
+  "relay_sessions": 1,
+  "relay_rejected_clients": 0,
+  "relay_wire_size": 2612,
+  "relay_entropy_bits_per_byte": 7.999989037544334,
+  "relay_events": [
+   "armed AC-10 Reorder: swap the selected frame with the next one [S2D, audio frame #500, count 1, seed 401]",
+   "source 127.0.0.1:51456 <-> destination 127.0.0.1:51454 linked (session #1)",
+   "holding seq=519 to reorder",
+   "reorder: sent seq=520 before held frame",
+   "session #1 ended: source='peer closed the connection' destination='peer closed the connection'"
+  ]
+ }
+]

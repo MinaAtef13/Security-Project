@@ -1,0 +1,338 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% Format: official IEEE conference template (IEEEtran), as required by the CS 401 course.
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[hidelinks]{hyperref}
+
+% Every measured number below is a macro generated from the measurement CSVs
+% (tools/experiments/make_paper_assets.py). No result is typed by hand.
+\input{generated/results_macros}
+
+% Items that are not yet available are printed visibly, never invented.
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+
+\begin{document}
+
+\title{SecureVoice: A Three-Layer Affine, Playfair and AES-256-GCM Voice Link with a Controlled Man-in-the-Middle Laboratory}
+
+\author{\IEEEauthorblockN{\pending{Student 1 full name}}
+\IEEEauthorblockA{\textit{Faculty of Computer Science} \\
+\textit{October University for Modern Sciences and Arts (MSA)}\\
+\pending{city}, Egypt \\
+\pending{Student 1 e-mail}}
+\and
+\IEEEauthorblockN{\pending{Student 2 full name}}
+\IEEEauthorblockA{\textit{Faculty of Computer Science} \\
+\textit{October University for Modern Sciences and Arts (MSA)}\\
+\pending{city}, Egypt \\
+\pending{Student 2 e-mail}}
+}
+
+\maketitle
+
+\begin{abstract}
+This paper presents SecureVoice, a two-way real-time voice system that protects every 20 ms audio frame with three sequential layers: a lossless 25-letter encoding followed by an Affine cipher over the integers modulo 25, a 5 by 5 Playfair cipher, and AES-256 in Galois/Counter Mode. Session keys are derived with HKDF and confirmed before any audio is accepted, and every frame header is authenticated. A keyless relay application acts as a controlled man in the middle for passive observation and for eleven active fault scenarios. We model each layer mathematically and show that the two classical layers collapse into a fixed 16-entry codebook that leaks the full information content of the audio, which a few known bytes or a frequency attack recover, whereas the AES-GCM output shows no measurable leakage. In the laboratory every injected manipulation was detected by the endpoints, with no false positives. The full pipeline processes audio about \svXRealtime\ times faster than real time on a laptop, and the median one-way application latency on a single machine is \svLoneMedian~ms. A three-laptop acceptance test procedure is specified; its results are pending.
+\end{abstract}
+
+\begin{IEEEkeywords}
+authenticated encryption, AES-GCM, Affine cipher, Playfair cipher, voice over IP, man-in-the-middle, cryptanalysis
+\end{IEEEkeywords}
+
+\section{Introduction}
+Real-time voice is attractive to an eavesdropper because speech is highly redundant, and it is exposed to an active man in the middle (MITM) whenever the network path is not trusted \cite{keromytis2012survey}. Course projects in computer security often combine classical ciphers with a modern one to compare them. Such a combination is only useful if the design makes clear which layer actually provides security, because a cascade of ciphers is guaranteed only to be as hard to break as its first cipher \cite{maurer1993cascade}.
+
+SecureVoice was built to make that comparison measurable on real audio. Its contributions are:
+\begin{itemize}
+\item a lossless binary-to-letter encoding that lets classical letter ciphers process arbitrary PCM audio, with a proof that Playfair never meets an invalid pair;
+\item a three-layer pipeline (Affine, Playfair, AES-256-GCM) with authenticated framing, HKDF session keys, key confirmation and replay protection;
+\item a keyless relay laboratory with passive observation and eleven active scenarios, evaluated only from endpoint evidence;
+\item measured cryptanalysis of the classical layers against the AES-GCM output, and a performance and latency evaluation with single-clock methods.
+\end{itemize}
+
+\section{Problem Statement and Objectives}
+\subsection{Threat Model}
+Two endpoints, a Source and a Destination, share a pre-provisioned key bundle. A third laptop runs a relay that the Source deliberately connects to; the relay forwards traffic to the Destination. The relay never receives endpoint keys. It can read, drop, delay, reorder, replay, modify and inject frames, and tamper with the handshake. Denial of service cannot be prevented by cryptography; the objective is that every manipulation is detected and that no unauthenticated audio is ever played.
+
+\subsection{Objectives}
+The course requires a combination of three cryptographic algorithms in sequential layers, a graphical user interface, unit and integration tests, a three-laptop acceptance test with about one minute of voice in both directions, and passive and active MITM cryptanalysis. We add four engineering objectives: lossless audio, real-time operation, no plaintext or classical-only mode in normal operation, and reproducible measurements.
+
+\section{Related Work}
+Shannon formalised secrecy systems and the role of redundancy in breaking them \cite{shannon1949}. Maurer and Massey showed that a cascade is only guaranteed to be as strong as its first component \cite{maurer1993cascade}, which motivates measuring each layer separately instead of assuming that more layers mean more security. Playfair is a digraph substitution with well-known rules \cite{babu2011playfair}; short Playfair ciphertexts are broken in practice by simulated annealing \cite{cowan2008playfair}.
+
+GCM was introduced with a security analysis by McGrew and Viega \cite{mcgrew2004gcm} and standardised by NIST \cite{nist80038d}. Iwata \emph{et al.} found a flaw in the original proofs and gave corrected bounds, which are better for 96-bit nonces than in the general case \cite{iwata2012gcm}. Repeating a GCM nonce under one key breaks authenticity in practice, as shown on real TLS servers \cite{bock2016nonce}; our nonces therefore follow the deterministic construction of SP 800-38D. For voice, SRTP defines replay protection that updates its replay list only after authentication \cite{rfc3711}, and RFC 7714 specifies AES-GCM for SRTP \cite{rfc7714}. Wright \emph{et al.} showed that packet lengths of variable-bit-rate encrypted speech reveal spoken phrases \cite{wright2008spot}; SecureVoice sends constant-size frames continuously. ITU-T G.114 recommends that one-way delay should not exceed 400 ms for general network planning \cite{itu114}.
+
+\section{Mathematical Models}
+\subsection{Lossless Binary Encoding (L0)}
+Let $\Sigma_{25}$ be the 25-letter alphabet without J, indexed $0,\dots,24$. Each byte $x$ is split into nibbles $h=\lfloor x/16\rfloor$ and $\ell=x \bmod 16$, and each nibble $n$ is encoded as the letter pair
+\begin{equation}
+E_0(n)=R[\lfloor n/4\rfloor]\,C[n \bmod 4],\quad R=\text{ABCD},\; C=\text{EFGH}.
+\label{eq:l0}
+\end{equation}
+$E_0$ is injective, so decoding is exact, and one byte becomes four letters (expansion factor 4). For example, $\mathtt{0x5C}$ becomes BFDE. Because the two letters of every aligned pair come from the disjoint sets $R$ and $C$, they always differ.
+
+\subsection{\texorpdfstring{Affine Cipher over $\mathbb{Z}_{25}$ (L1)}{Affine Cipher over Z25 (L1)}}
+For a letter with index $x$,
+\begin{equation}
+e(x)=(a x+b) \bmod 25,\qquad d(y)=a^{-1}(y-b) \bmod 25,
+\label{eq:affine}
+\end{equation}
+with $\gcd(a,25)=1$. There are $\varphi(25)\cdot 25=500$ keys; our key policy excludes $a=1$, leaving \svAffineKeys. Since $e$ is a bijection, distinct letters stay distinct, so every aligned pair is still valid for Playfair. With $(a,b)=(7,3)$, BFDE becomes LOZG.
+
+\subsection{\texorpdfstring{Playfair over a $5\times5$ Matrix (L2)}{Playfair over a 5x5 Matrix (L2)}}
+The key is a $5\times5$ arrangement of $\Sigma_{25}$. For an aligned pair at positions $(r_1,c_1)$ and $(r_2,c_2)$ the output is $(r_1,c_1{+}1),(r_2,c_2{+}1)$ for the same row, $(r_1{+}1,c_1),(r_2{+}1,c_2)$ for the same column, and the rectangle corners $(r_1,c_2),(r_2,c_1)$ otherwise, with indices modulo 5 \cite{babu2011playfair}. No filler letters are needed because L0 and L1 guarantee distinct pair letters. With the keyword SECUREVOICE, LOZG becomes MVXK.
+
+\subsection{AES-256-GCM (L3)}
+AES-256 uses $N_k=8$ key words and $N_r=14$ rounds \cite{fips197}. Following SP 800-38D \cite{nist80038d}, with $H=E_K(0^{128})$ and a 96-bit IV,
+\begin{align}
+J_0 &= \mathit{IV}\,\|\,0^{31}\,\|\,1, \qquad C=\mathrm{GCTR}_K(\mathrm{inc}_{32}(J_0),P),\label{eq:gcm1}\\
+S &= \mathrm{GHASH}_H(A\,\|\,0^v\,\|\,C\,\|\,0^u\,\|\,[\mathrm{len}(A)]_{64}\,\|\,[\mathrm{len}(C)]_{64}),\\
+T &= \mathrm{MSB}_{128}(\mathrm{GCTR}_K(J_0,S)).\label{eq:gcm3}
+\end{align}
+The plaintext $P$ is the ASCII output of L2, and the associated data $A$ is the 32-byte frame header concatenated with the 32-byte handshake transcript hash. The IV follows the deterministic construction of SP 800-38D: a 4-byte fixed field naming the direction (S2D or D2S) followed by a 64-bit invocation field equal to the frame sequence number. Each direction has its own key, so a (key, IV) pair never repeats. A frame that fails verification is dropped before any classical decoding.
+
+\subsection{Keys and Key Confirmation}
+The bundle holds a 256-bit master key and independent classical parameters per direction. Each session derives direction keys with HKDF \cite{rfc5869}, using the two endpoints' random salts as HKDF salt and the label, direction, session identifier and transcript hash as context. Each side then sends a CONFIRM message sealed under the new keys, carrying the transcript hash and a fingerprint of the classical parameters. A different AES key, a tampered handshake or mismatched classical parameters therefore stop the session before audio. The software build identifier is also exchanged and must match.
+
+\subsection{Composite Model of the Classical Layers}
+Composing \eqref{eq:l0}, \eqref{eq:affine} and the Playfair map, each direction applies
+\begin{equation}
+F(n)=P\bigl(e(R[\lfloor n/4\rfloor]),\,e(C[n \bmod 4])\bigr),\quad n\in\{0,\dots,15\},
+\label{eq:collapse}
+\end{equation}
+a fixed injection from 16 nibbles to 16 letter pairs. Together, L0 to L2 are therefore a monoalphabetic substitution on nibbles: a 16-entry codebook. Their output carries all the information of the audio, which Section~\ref{sec:ca} measures. The confidentiality and integrity of SecureVoice rest on L3 alone; the classical layers are kept for their educational value.
+
+\section{Architecture and Methodology}
+Fig.~\ref{fig:arch} shows the system. Each 20 ms frame of 16 kHz mono 16-bit audio (640 bytes) passes through L0 to L3 and is sent over TCP. Table~\ref{tab:frame} gives the resulting frame layout.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum width=31mm, minimum height=6.5mm, inner sep=2pt},
+  cls/.style={box, fill=blue!8},
+  aes/.style={box, fill=green!14},
+  io/.style={box, fill=gray!10},
+  host/.style={draw, rounded corners=3pt, dashed, inner sep=4pt},
+  arr/.style={-{Stealth[length=1.8mm]}, thick}]
+% Source (Laptop A)
+\node[io]  (a0) at (0,0)     {Microphone or WAV (640 B)};
+\node[cls] (a1) at (0,-0.95) {L0 encode (4 letters/byte)};
+\node[cls] (a2) at (0,-1.90) {L1 Affine over $\mathbb{Z}_{25}$};
+\node[cls] (a3) at (0,-2.85) {L2 Playfair $5\times5$};
+\node[aes] (a4) at (0,-3.80) {L3 AES-256-GCM (+AAD)};
+\foreach \i/\j in {a0/a1,a1/a2,a2/a3,a3/a4} \draw[arr] (\i) -- (\j);
+\node[host, fit=(a0)(a4), label={[font=\footnotesize\bfseries]above:Laptop A: Source}] (A) {};
+% Destination (Laptop C)
+\node[aes] (c4) at (11.6,-3.80) {L3 verify tag, decrypt};
+\node[cls] (c3) at (11.6,-2.85) {L2$^{-1}$ Playfair};
+\node[cls] (c2) at (11.6,-1.90) {L1$^{-1}$ Affine};
+\node[cls] (c1) at (11.6,-0.95) {L0$^{-1}$ decode};
+\node[io]  (c0) at (11.6,0)     {Speaker or WAV (640 B)};
+\foreach \i/\j in {c4/c3,c3/c2,c2/c1,c1/c0} \draw[arr] (\i) -- (\j);
+\node[host, fit=(c0)(c4), label={[font=\footnotesize\bfseries]above:Laptop C: Destination}] (C) {};
+% Relay (Laptop B)
+\node[box, fill=red!8, minimum width=36mm, minimum height=19mm] (b) at (5.8,-1.90)
+  {\textbf{Laptop B: keyless relay}\\[1pt] passive: sizes, entropy,\\ public handshake fields\\[1pt] active: drop, delay, replay,\\ modify, inject, reorder};
+% Links
+\draw[arr] (a4.east) -- ++(0.55,0) |- ($(b.west)+(0,-0.35)$);
+\node[font=\scriptsize, below=1mm of b, align=center] {S2D: constant 2612-byte frames over TCP\\(source to relay to destination)};
+\draw[arr] ($(b.east)+(0,-0.35)$) -| ($(c4.west)+(-0.55,0)$) -- (c4.west);
+\draw[arr, dashed] ($(C.west)+(0,0.55)$) -- node[above, font=\scriptsize]{D2S (own keys)} ($(b.east)+(0,0.45)$);
+\draw[arr, dashed] ($(b.west)+(0,0.45)$) -- node[above, font=\scriptsize]{D2S (own keys)} ($(A.east)+(0,0.55)$);
+\end{tikzpicture}
+\caption{SecureVoice architecture. Each direction has its own AES-GCM key and classical parameters. The relay holds no endpoint keys and sees only frame headers, public handshake fields and AES-GCM ciphertext.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Frame Layout and Measured Expansion per 20~ms Frame}
+\label{tab:frame}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Stage & Bytes & $\times$ PCM \\
+\midrule
+PCM input (16 kHz, mono, 16-bit) & 640 & 1.000 \\
+After L0, L1 and L2 (letters) & 2560 & 4.000 \\
+After L3 (+16-byte GCM tag) & 2576 & 4.025 \\
+On the wire (+32-byte header, +4-byte length) & \svWireBytes & \svWireRatio \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Session and Frame Protection}
+A session begins with HELLO and HELLO\_ACK messages in the clear (protocol, cipher suite, build identifier, audio format, salts), followed by the sealed CONFIRM exchange. Every later message is sealed, including keep-alive and close messages. A receiver verifies the tag first and only then applies the sequence check: a frame whose sequence number is not greater than the last accepted one is rejected as a replay, and missing numbers are counted as gaps, the same order as SRTP's replay list \cite{rfc3711}. More than 50 authentication failures within 5 s abort the link.
+
+\subsection{Controlled MITM Laboratory}
+The relay is an application-owned forwarder bound to explicit private IPv4 addresses. It closes any client whose first frame is not a SecureVoice HELLO, and it imports no cryptographic code. Passive mode records frame metadata, sizes, byte histograms, entropy and the public handshake fields. Active mode applies one of eleven scenarios (AC-1 to AC-10, plus AC-8K) to selected audio frames with a fixed seed. Outcomes are judged only from what the endpoints report.
+
+\section{Software Implementation}
+SecureVoice is written in Python 3.12 (\svPython) with the \texttt{cryptography} library (\svCryptography) for AES-GCM and HKDF, \texttt{sounddevice} for audio and PySide6 for the GUI. The packages are layered (audio, protocol, network, cryptography, application, GUI and lab). Static tests enforce that the protocol and network layers import no cryptography and that the relay imports no key code. Reader and writer threads per connection keep audio real-time, and the GUI only receives signals from worker threads.
+
+The GUI (Fig.~\ref{fig:gui}) offers a Source, a Destination and a Lab relay role, with key-bundle fingerprints, a layer pipeline view, waveforms, counters, alerts and per-second metric recording. Secrets are never shown or logged, and long hexadecimal or Base64 strings are masked in logs. An offline release package with pinned dependencies, an integrity manifest and a build identifier checked in the handshake ensures that all laptops run identical code; the current build is \texttt{\svBuild}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/shot_destination_window.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/shot_relay_window.png}
+\caption{Real screenshots of the GUI on one laptop (localhost). Left: Destination in a secure session, with fingerprint, layer pipeline, waveforms and counters. Right: keyless lab relay showing only frame metadata, entropy and scenario controls.}
+\label{fig:gui}
+\end{figure*}
+
+\section{Testing}
+\subsection{Unit and Integration Tests}
+The automated pytest suite contains \svTestsPassed\ passing tests (\svTestsFailed\ failures); \svTestsNotRun\ hardware tests that open the real microphone and speakers were not run. Table~\ref{tab:tests} groups them. The unit tests include the lossless encoding of all 256 byte values; Affine worked vectors, invertibility and all 500 keys; Playfair published vectors and all three pair rules; and the official NIST CAVP AES-256-GCM vectors, including the must-fail cases. Integration tests cover byte-exact two-way audio through all three layers, wrong keys and mismatched classical parameters, cross-session replay, nonce uniqueness on the wire, reconnection, and three independent operating-system processes in the Source, relay and Destination roles, including a 60~s real-time run in both directions. Every test carries an identifier and an expected result, and timing-sensitive tests were repeated three times.
+
+\begin{table}[t]
+\caption{Automated Tests (All Passing)}
+\label{tab:tests}
+\centering
+\begin{tabular}{lr}
+\toprule
+Group & Tests \\
+\midrule
+\svTestRows
+\midrule
+Total passing & \svTestsPassed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three-Laptop Acceptance Test}
+The acceptance test uses Laptop A as Source, Laptop B as relay and Laptop C as Destination on one authorised network. The Destination listens first, the relay then listens for the Source, and the Source connects to the relay. It comprises about one minute of live voice in each direction, a byte-exact 60~s fixture run in both directions, passive observation, active scenarios AC-1, AC-3, AC-4, AC-5 and AC-7, echo and acoustic latency, and per-laptop resource use. The procedure, release package and diagnostics are complete. \pending{The physical three-laptop test has not been run; its results will be inserted here from the collected evidence.} The same topology was validated on one laptop with three processes (Section~\ref{sec:perf}).
+
+\section{Experiments and Results}
+All results below were measured on one laptop (\svCpu, \svCores\ logical cores, \svRam~GB RAM, \svOs, AC power).
+
+\subsection{Passive MITM Observation}
+In the \svRehearsalSeconds~s three-process rehearsal, every audio frame seen by the relay was \svWireBytes~bytes long, independent of speech activity, and the ciphertext byte entropy was \svRelayEntropy~bits per byte. The relay could read only the public handshake fields (protocol, suite, build, audio format and salts) and the header fields: type, direction, session identifier, sequence number and timestamp.
+
+\subsection{Classical-Layer Cryptanalysis versus AES-GCM}
+\label{sec:ca}
+To quantify \eqref{eq:collapse} we ran the classical layers directly in an offline harness, as if AES-GCM were removed, on synthetic audio with \svCaKeys\ random key bundles. The application itself never exposes classical-only output. Table~\ref{tab:ca} and Fig.~\ref{fig:ca} summarise the results.
+\begin{itemize}
+\item \emph{Brute force.} Searching all \svAffineKeys\ Affine keys took \svAffineSearchMs~ms and found exactly the true key, and two known letters solve the key algebraically.
+\item \emph{Known plaintext.} A median of \svKpMedianSpeech\ known bytes of speech (\svKpMedianChirp\ for a chirp) revealed the whole codebook and decrypted the entire recording. In silent passages only one nibble value occurs, and the worst case was \svKpMaxSpeech\ bytes.
+\item \emph{Ciphertext-only statistics.} The attacker knows only that the payload is 16-bit little-endian PCM and learns position-dependent nibble statistics from a different speech-like signal. An optimal assignment then recovered \svCoSpeechCorrect\ of 16 entries for speech. With a mismatched prior (a chirp) it recovered \svCoChirpCorrect\ entries, but the recovered waveform still correlated \svCoChirpCorr\ with the original.
+\end{itemize}
+In contrast, the AES-GCM output had \svGcmEntropy~bits of entropy per byte. The mutual information between a plaintext nibble and the ciphertext symbol at the same position was \svMiGcm~bits, at the level of the estimator's expected bias (\svMiBias), against \svMiClassical~bits, the full nibble entropy, for the classical layers alone. Against the full system, the relay's forged and modified frames act as chosen-ciphertext attempts; all were rejected (Table~\ref{tab:det}).
+
+\begin{table}[t]
+\caption{Classical Layers Alone versus AES-256-GCM}
+\label{tab:ca}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Measure & Classical only & AES-GCM \\
+\midrule
+Distinct output symbols per position & 16 & 256 \\
+Symbol entropy (bits) & \svClassicalEntropy & \svGcmEntropy \\
+Information on plaintext nibble (bits) & \svMiClassical & \svMiGcm \\
+Codebook from known plaintext & yes & no codebook \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_ca_freq.pdf}
+\caption{Ranked symbol frequencies for synthetic speech: (a) the 16 letter pairs produced by the classical layers mirror the skewed nibble distribution of audio; (b) AES-GCM ciphertext bytes are uniform.}
+\label{fig:ca}
+\end{figure}
+
+\subsection{Active MITM Detection}
+Each scenario was run with \svDetSeeds\ seeds and fresh keys, targeting \svDetCount\ frames per run where applicable (Table~\ref{tab:det}, Fig.~\ref{fig:det}). Every injected manipulation was detected by the Destination. In passthrough runs there were \svFalsePositives\ false alarms over \svFramesACzero\ frames, and all \svSafeRuns\ of \svTotalRuns\ runs handled the attack safely: no unauthenticated, duplicated or post-fault audio was played. The 95\% Wilson intervals reflect the finite number of trials. Denial-of-service scenarios (drop, delay, link kill, flood) cannot be prevented, only detected and reported.
+
+\begin{table}[t]
+\caption{Detection of Controlled Relay Scenarios (Endpoint Evidence)}
+\label{tab:det}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllc}
+\toprule
+ID & Scenario & Signal & Det./inj. & 95\% CI \\
+\midrule
+\svDetectionRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_detection.pdf}
+\caption{Detection rate per scenario with 95\% Wilson intervals (localhost, \svDetSeeds\ seeds each).}
+\label{fig:det}
+\end{figure}
+
+\subsection{Performance}
+\label{sec:perf}
+Table~\ref{tab:stage} and Fig.~\ref{fig:stage} give the per-stage cost over \svSamples\ frames (\svRuns\ runs). A full encrypt and decrypt round trip took \svRoundTripMean~$\mu$s on average (95th percentile \svRoundTripPninetyfive~$\mu$s), about \svXRealtime\ times faster than real time. The classical layers, written in pure Python, account for \svClassicalShare\% of this; AES-GCM alone needs \svAesOnlyRoundTrip~$\mu$s, close to the plaintext framing baseline of \svPlainRoundTrip~$\mu$s. Over a local TCP connection the full pipeline sustained \svTcpFull~$\pm$~\svTcpFullSd\ frames per second (AES-only: \svTcpAes; plaintext: \svTcpPlain), far above the 50 frames per second that real time needs. The wire rate is \svWireKbps~kbit/s per direction.
+
+In the 60~s real-time rehearsal with three processes, every endpoint used \svCpuSource\% of one logical core on average and at most \svRssEndpoint~MB of memory; the relay used \svCpuRelay\% and \svRssRelay~MB. All \svRehearsalScenarios\ rehearsal scenarios produced the expected endpoint evidence, and passthrough audio was byte-exact in both directions.
+
+\begin{table}[t]
+\caption{Processing Time per 20~ms Frame ($\mu$s)}
+\label{tab:stage}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Stage & Mean & Median & p95 \\
+\midrule
+\svStageRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_stage.pdf}
+\caption{Per-stage time of the full pipeline; Playfair and L0 decoding dominate.}
+\label{fig:stage}
+\end{figure}
+
+\subsection{Latency}
+Timestamps of two computers are never subtracted, because their clocks are not synchronised. Method L1 compares send and receive stamps of the system-wide performance counter on one machine. Method L2 is valid across laptops: the Destination echoes each chunk, the Source measures the round trip on its own clock, and the Destination's internal dwell time is subtracted as a duration. Over \svLatSeconds~s with the relay in the path, the L1 one-way latency had a median of \svLoneMedian~ms (95th percentile \svLonePninetyfive~ms). L2 gave a net round trip of \svLtwoNetMedian~ms, that is \svLtwoOnewayMedian~ms one way assuming symmetric paths (Fig.~\ref{fig:lat}). To validate the method, a relay delay of \svValInjected~ms was measured as \svValMeasured~ms (error \svValError~ms). Both values are application latency; device buffering adds to the mouth-to-ear delay, which the physical test measures acoustically \pending{acoustic result}. Both are far below the 400~ms planning limit of G.114 \cite{itu114}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_latency.pdf}
+\caption{Distribution of one-way application latency on localhost by both single-clock methods.}
+\label{fig:lat}
+\end{figure}
+
+\section{Limitations}
+The classical layers add no security. They are a 16-entry codebook, and SecureVoice must never be operated without AES-GCM, which the software enforces. The pre-shared key bundle gives no forward secrecy: a leaked bundle exposes recorded sessions. HELLO messages are unauthenticated until key confirmation, so a relay can disrupt session setup, though it cannot read or forge audio. Headers, timing and constant frame sizes remain visible. All measurements so far come from one laptop; Wi-Fi jitter, audio-device latency and the lab laptops' CPU load are pending the physical test. The cryptanalysis uses synthetic audio by design.
+
+\section{Conclusion and Future Work}
+SecureVoice combines Affine, Playfair and AES-256-GCM in sequential layers for real-time two-way voice and evaluates them with a keyless MITM laboratory. The measurements support a clear conclusion. The classical layers alone form a 16-entry codebook that leaks the full content of the audio and falls to brute force, known plaintext or statistics. With AES-GCM, every manipulation in our scenarios was detected, no unauthenticated audio was played and the ciphertext showed no measurable leakage. All this ran far faster than real time. Future work includes an ephemeral X25519 key exchange for forward secrecy, a compressed constant-bit-rate codec to reduce the wire rate, rekeying for long sessions, and the completion of the physical three-laptop evaluation.
+
+\section*{Acknowledgment}
+The authors thank the instructor of CS 401 Computer Security at October University for Modern Sciences and Arts for the project specification \pending{instructor name, if desired}.
+
+\begin{thebibliography}{00}
+\bibitem{shannon1949} C. E. Shannon, ``Communication theory of secrecy systems,'' \emph{Bell Syst. Tech. J.}, vol. 28, no. 4, pp. 656--715, 1949, doi: 10.1002/j.1538-7305.1949.tb00928.x.
+\bibitem{maurer1993cascade} U. M. Maurer and J. L. Massey, ``Cascade ciphers: The importance of being first,'' \emph{J. Cryptology}, vol. 6, no. 1, pp. 55--61, 1993, doi: 10.1007/BF02620231.
+\bibitem{babu2011playfair} K. Ravindra Babu, S. Uday Kumar, A. Vinay Babu, I. V. N. S. Aditya, and P. Komuraiah, ``An extension to traditional Playfair cryptographic method,'' \emph{Int. J. Comput. Appl.}, vol. 17, no. 5, pp. 34--36, 2011, doi: 10.5120/2213-2814.
+\bibitem{cowan2008playfair} M. J. Cowan, ``Breaking short Playfair ciphers with the simulated annealing algorithm,'' \emph{Cryptologia}, vol. 32, no. 1, pp. 71--83, 2008, doi: 10.1080/01611190701743658.
+\bibitem{mcgrew2004gcm} D. A. McGrew and J. Viega, ``The security and performance of the Galois/Counter Mode (GCM) of operation,'' in \emph{Progress in Cryptology -- INDOCRYPT 2004}, LNCS, vol. 3348, pp. 343--355, 2004, doi: 10.1007/978-3-540-30556-9\_27.
+\bibitem{nist80038d} M. Dworkin, ``Recommendation for block cipher modes of operation: Galois/Counter Mode (GCM) and GMAC,'' NIST, Gaithersburg, MD, USA, Special Publication 800-38D, Nov. 2007, doi: 10.6028/NIST.SP.800-38D.
+\bibitem{iwata2012gcm} T. Iwata, K. Ohashi, and K. Minematsu, ``Breaking and repairing GCM security proofs,'' in \emph{Advances in Cryptology -- CRYPTO 2012}, LNCS, vol. 7417, pp. 31--49, 2012, doi: 10.1007/978-3-642-32009-5\_3.
+\bibitem{bock2016nonce} H. B\"ock, A. Zauner, S. Devlin, J. Somorovsky, and P. Jovanovic, ``Nonce-disrespecting adversaries: Practical forgery attacks on GCM in TLS,'' in \emph{Proc. 10th USENIX Workshop on Offensive Technologies (WOOT)}, Austin, TX, USA, 2016.
+\bibitem{rfc3711} M. Baugher, D. McGrew, M. Naslund, E. Carrara, and K. Norrman, ``The Secure Real-time Transport Protocol (SRTP),'' IETF RFC 3711, Mar. 2004.
+\bibitem{rfc7714} D. McGrew and K. Igoe, ``AES-GCM authenticated encryption in the Secure Real-time Transport Protocol (SRTP),'' IETF RFC 7714, Dec. 2015.
+\bibitem{wright2008spot} C. V. Wright, L. Ballard, S. E. Coull, F. Monrose, and G. M. Masson, ``Spot me if you can: Uncovering spoken phrases in encrypted VoIP conversations,'' in \emph{Proc. IEEE Symp. Security and Privacy}, 2008, pp. 35--49, doi: 10.1109/SP.2008.21.
+\bibitem{keromytis2012survey} A. D. Keromytis, ``A comprehensive survey of voice over IP security research,'' \emph{IEEE Commun. Surveys Tuts.}, vol. 14, no. 2, pp. 514--537, 2012, doi: 10.1109/SURV.2011.031611.00112.
+\bibitem{itu114} ITU-T, ``One-way transmission time,'' Recommendation G.114, May 2003.
+\bibitem{fips197} National Institute of Standards and Technology, ``Advanced Encryption Standard (AES),'' FIPS PUB 197 (updated May 9, 2023), 2001, doi: 10.6028/NIST.FIPS.197-upd1.
+\bibitem{rfc5869} H. Krawczyk and P. Eronen, ``HMAC-based extract-and-expand key derivation function (HKDF),'' IETF RFC 5869, May 2010.
+\end{thebibliography}
+
+\end{document}

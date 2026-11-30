@@ -1,0 +1,9 @@
+BUILD 0.3.0+82d36a4531d3
+LISTENING 127.0.0.1:51454
+CONNECTED from 127.0.0.1:51457
+KEY BUNDLE fingerprint D7AA-CB9A-1B7B-78C8 (compare on both endpoints)
+HANDSHAKE OK role=destination session=4cec3af499be0460 16000 Hz, 1 ch, int16, 20 ms chunks mode=AES-256-GCM + Affine25/Playfair5
+STREAMS COMPLETE
+connection: status=closed reason='closed locally' frames tx/rx=3122/3121 bytes tx/rx=7843555/7843499 send_dropped=0 protocol_errors=0
+channel: secure=True confirmed=True msgs tx/rx=3122/3120 pings=59 pongs=59 RTT=1.54 ms avg / 1.24 ms last auth_failures=0 seq_gaps=1 seq_rejects=1 header_errors=0 bye_received=False
+voice: chunks tx/rx=3000/2999 pcm bytes tx/rx=1920000/1919360 eos tx/rx=True/True decode_errors=0

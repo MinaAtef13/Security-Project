@@ -1,0 +1,16 @@
+config,frames,seconds,frames_per_s,pcm_MBps,x_realtime,completed,byte_exact,run
+plaintext,3000,0.2315,12960.6,8.295,259.21,True,True,1
+aes_only,3000,0.276,10868.6,6.956,217.37,True,True,1
+full,3000,2.3709,1265.4,0.81,25.31,True,True,1
+plaintext,3000,0.233,12877.1,8.241,257.54,True,True,2
+aes_only,3000,0.2718,11037.2,7.064,220.74,True,True,2
+full,3000,2.3486,1277.4,0.818,25.55,True,True,2
+plaintext,3000,0.2309,12991.3,8.314,259.83,True,True,3
+aes_only,3000,0.2702,11104.8,7.107,222.1,True,True,3
+full,3000,2.4098,1244.9,0.797,24.9,True,True,3
+plaintext,3000,0.2439,12298.9,7.871,245.98,True,True,4
+aes_only,3000,0.2588,11593.6,7.42,231.87,True,True,4
+full,3000,2.1445,1398.9,0.895,27.98,True,True,4
+plaintext,3000,0.1454,20635.4,13.207,412.71,True,True,5
+aes_only,3000,0.163,18404.4,11.779,368.09,True,True,5
+full,3000,2.0947,1432.2,0.917,28.64,True,True,5
